@@ -47,16 +47,35 @@ h1{font-size:19px;margin:4px 0 10px}
 .rb{font:inherit;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
 .nt{font-size:12.5px;color:var(--mu);margin-top:12px}
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.3}
+.wl{display:block;font-size:14px;margin:8px 0 3px}.wrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wi{width:100%;font:inherit;font-size:20px;padding:8px 10px;border:1.5px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);text-align:center;direction:ltr}
+.wc{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px}.wc input{width:20px;height:20px;margin-top:3px}
+.wy{font-size:13px;color:var(--mu);margin-top:8px}
+.wr{border-radius:10px;padding:12px;border:1.5px solid;margin-top:10px}.wr h2{margin:0 0 4px;font-size:17px}
+.wr.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.wr.w2{background:var(--nob);border-color:var(--no);color:var(--no)}
+.wr.w1{background:#fbefd5;border-color:#8a5a00;color:#8a5a00}.wr.sus{background:#e9e6fa;border-color:#4a3f9a;color:#4a3f9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wr.w1{background:#3a2d10;border-color:#f0bf5a;color:#f0bf5a}:root:not([data-theme="light"]) .wr.sus{background:#2a2650;border-color:#b4aaf5;color:#b4aaf5}}
+.wr ul{list-style:none;margin:8px 0 0;padding:0;color:var(--tx)}.wr li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--bd);font-size:14px}.wr li b{text-align:left}
 </style>
 </head>
 <body>
 <div class="w">
 <h1>ارزیابی کیفیت سطحی قلع‌اندود</h1>
-<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">عیوب سطحی</button><button id="tb1" onclick="tab(1)">موج و قایقی</button><button id="tb2" onclick="tab(2)">ناگونیایی</button></div>
+<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">عیوب سطحی</button><button id="tb1" onclick="tab(1)">موج و قایقی</button><button id="tb2" onclick="tab(2)">ناگونیایی</button><button id="tb3" onclick="tab(3)">عرض و درجه</button></div>
 <div id="p0"><div class="g" id="gr"></div>
 <div class="bst" id="bs"></div>
 <div id="ls"></div></div>
 <div id="p1" style="display:none"><div class="bst" id="bs2"></div><div id="ls2"></div></div>
+<div id="p3" style="display:none"><div class="it on"><div class="hd">راهنمای ثبت عرض مناسب و تعیین درجه در صورت مغایرت عرض</div><div class="bd">
+<div class="wy">تلرانس عرض: ‎+۳‎ و ‎−۰‎ میلی‌متر</div>
+<label class="wl" for="wgw">عرض سفارش (mm)</label><input class="wi" type="text" id="wgw" inputmode="numeric" autocomplete="off" placeholder="700">
+<div class="wrow"><div><label class="wl" for="wga">کمترین عرض اندازه‌گیری‌شده</label><input class="wi" type="text" id="wga" inputmode="numeric" autocomplete="off" placeholder="699"></div><div><label class="wl" for="wgb">بیشترین عرض اندازه‌گیری‌شده</label><input class="wi" type="text" id="wgb" inputmode="numeric" autocomplete="off" placeholder="701"></div></div>
+<div class="wy">اگر همه شیت‌ها هم‌عرض‌اند، هر دو کادر را یکسان وارد کنید.</div>
+<label class="wc"><input type="checkbox" id="wgm"><span>مشتری «متفرقه» و عرض ورودی و خروجی متفاوت است</span></label>
+<div class="wy" id="wgrange"></div><div class="rs" id="wgerr"></div></div></div>
+<div id="wgout"></div>
+<div class="nt">اندازه‌گیری بدون قلاب متر انجام شود و یک بار هم از سر ده سانتی‌متری کنترل شود.</div></div>
 <div id="p2" style="display:none"><div class="it on"><div class="hd">محاسبه ناگونیایی از روی اختلاف قطرها</div><div class="bd">
 <div class="fl"><span>طول ورق l (mm)</span><input type="number" step="any" inputmode="decimal" id="ngl" value="1010" oninput="ng('')"></div>
 <div class="fl"><span>عرض ورق b (mm)</span><input type="number" step="any" inputmode="decimal" id="ngb" value="650" oninput="ng('')"></div>
@@ -144,13 +163,39 @@ function upd(){
   document.getElementById('s'+g).textContent=cnt?(pass[g]?'قابل قبول':'غیرقابل قبول'):'—'}
  var best=pass.indexOf(true);
  document.getElementById('bs').textContent=!cnt?'هنوز عیبی وارد نشده است.':(best<0?'با عیوب واردشده، شیت در هیچ‌یک از کیفیت‌های A، B و C قابل قبول نیست؛ طبق تبصرهٔ C، محصول انتخاب دوم شده و از سفارش جدا می‌شود.':'بهترین کیفیت قابل قبول با عیوب واردشده: '+GN[best])}
-function tab(k){for(var j=0;j<3;j++){document.getElementById('p'+j).style.display=j==k?'':'none';document.getElementById('tb'+j).className=j==k?'on':''}}
+function tab(k){for(var j=0;j<4;j++){document.getElementById('p'+j).style.display=j==k?'':'none';document.getElementById('tb'+j).className=j==k?'on':''}}
 function ng(s){var q=function(i){return document.getElementById(i)},l=parseFloat(q('ngl').value),b=parseFloat(q('ngb').value),r=parseFloat(q('ngr').value),df=parseFloat(q('ngd').value),d1=Math.sqrt(l*l+b*b),a;
  if(s=='d'){var t=d1-df;a=l-Math.sqrt(t*t-b*b);r=a/b;if(isFinite(r))q('ngr').value=+r.toFixed(6)}
  else{a=b*r;df=d1-Math.sqrt((l-a)*(l-a)+b*b);q('ngd').value=isFinite(df)?+df.toFixed(4):''}
  var d2=d1-df,ang=Math.atan(r)*180/Math.PI,f=function(x,n){return isFinite(x)?x.toFixed(n):'—'},row=function(k,v){return '<div class="fl"><span>'+k+'</span><b dir="ltr">'+v+'</b></div>'};
  q('ngo').innerHTML=row('انحراف a (mm)',f(a,3))+row('زاویه انحراف (°)',f(ang,4))+row('قطر d1 (mm)',f(d1,3))+row('قطر d2 (mm)',f(d2,3))+row('اختلاف d1−d2 (mm) <span style="color:var(--no)">(مقدار ناگونیایی مجاز)</span>',f(df,3))+row('ناگونیایی a/b',f(r,6))}
 function rst(){D.forEach(function(x,i){var el=document.getElementById('d'+i);el.querySelectorAll('input[type=number]').forEach(function(e){e.value=''});el.querySelector('[data-on]').checked=false});upd()}
+var WP='۰۱۲۳۴۵۶۷۸۹',WA='٠١٢٣٤٥٦٧٨٩';
+function wfa(n){return String(n).replace(/\d/g,function(d){return WP[d]})}
+function wnum(id){var el=document.getElementById(id);var s=el.value.replace(/[۰-۹]/g,function(c){return WP.indexOf(c)}).replace(/[٠-٩]/g,function(c){return WA.indexOf(c)}).replace(/[^\d.]/g,'');if(el.value!==s&&/[۰-۹٠-٩]/.test(el.value)){el.value=s}return s===''?NaN:parseFloat(s)}
+function wli(k,v){return '<li><span>'+k+'</span><b>'+v+'</b></li>'}
+function wcalc(){var W=wnum('wgw'),a=wnum('wga'),b=wnum('wgb'),m=document.getElementById('wgm').checked,out=document.getElementById('wgout'),err=document.getElementById('wgerr'),rg=document.getElementById('wgrange');
+ err.textContent='';out.innerHTML='';rg.textContent=isNaN(W)?'':'محدوده مجاز: '+wfa(W)+' تا '+wfa(W+3)+' میلی‌متر';
+ if(isNaN(W)||isNaN(a)||isNaN(b))return;
+ if(a>b){err.textContent='کمترین عرض نباید از بیشترین عرض بزرگ‌تر باشد.';return}
+ var lo=W,hi=W+3,d=b-a,cls,title,rows='',why='',inA=a>=lo&&a<=hi,inB=b>=lo&&b<=hi;
+ if(inA&&inB&&d<3){cls='ok';title='قابل قبول یا قابل قبول با عیب';
+  rows=wli('مغایرت عرض','بدون تیک')+wli('عرض سفارش','بدون تغییر ('+wfa(W)+')')+wli('انتخاب نتیجه','طبق عیب‌های دیگر پک');
+  why='عرض‌ها در محدوده مجازند و اختلاف کمتر از ۳ است. بسته به وجود عیب دیگر، «قابل قبول» یا «قابل قبول با عیب» را انتخاب کنید.'
+ }else if(d>=3||(a<lo&&b>hi)){cls='w2';title='غیرقابل قبول، درجه ۲';var ow=m?a:W;
+  rows=wli('عرض سفارش',wfa(ow)+(m?' (نزدیک‌ترین عرض)':' (بدون تغییر)'))+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۲')+wli('کد عیب','نوسان عرض درجه دو')+wli('تعلیق ۷۰۳','لازم نیست');
+  why=(a<lo&&b>hi)?'پک هم کمتر و هم بیشتر از تلرانس دارد.':'اختلاف عرض در پک '+wfa(d)+' میلی‌متر است (۳ یا بیشتر).'
+ }else{
+  if(m){cls='sus';title='تعلیق با کد ۷۰۳';
+   rows=wli('عرض سفارش',wfa(a)+' (عرض کمتر)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','تعلیق')+wli('کد','۷۰۳ (اشتباه برنامه‌ریزی)');
+   why='مشتری متفرقه با عرض ورودی و خروجی متفاوت؛ عرض کمتر وارد و محصول تعلیق می‌شود.'
+  }else{cls='w1';title='غیرقابل قبول، درجه ۱';
+   rows=wli('عرض سفارش',wfa(a)+' (عرض کمتر)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۱')+wli('کد عیب','کد مربوطه، انتخاب اول');
+   why=(inA||inB)?'یک عرض مجاز و دیگری غیرمجاز با اختلاف کمتر از ۳.':'عرض خارج از محدوده مجاز و اختلاف کمتر از ۳.'}
+ }
+ out.innerHTML='<div class="wr '+cls+'"><h2>'+title+'</h2><ul>'+rows+'</ul><div class="wy">'+why+'</div></div>'}
+['wgw','wga','wgb'].forEach(function(i){document.getElementById(i).addEventListener('input',wcalc)});
+document.getElementById('wgm').addEventListener('change',wcalc);
 build();ng('');
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
