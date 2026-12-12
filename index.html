@@ -75,7 +75,7 @@ h1{font-size:19px;margin:4px 0 10px}
 <label class="wc"><input type="checkbox" id="wgm"><span>مشتری «متفرقه» و عرض ورودی و خروجی متفاوت است</span></label>
 <div class="wy" id="wgrange"></div><div class="rs" id="wgerr"></div></div></div>
 <div id="wgout"></div>
-<div class="nt">اندازه‌گیری بدون قلاب متر انجام شود و یک بار هم از سر ده سانتی‌متری کنترل شود.</div></div>
+<div class="nt">برای اطمینان از صحت اندازه‌گیری، اندازه‌گیری بدون استفاده از قلاب متر انجام شود یعنی مقدار خوانده‌شده یک بار هم از سر ده سانتی‌متری متر کنترل شود.</div></div>
 <div id="p2" style="display:none"><div class="it on"><div class="hd">محاسبه ناگونیایی از روی اختلاف قطرها</div><div class="bd">
 <div class="fl"><span>طول ورق l (mm)</span><input type="number" step="any" inputmode="decimal" id="ngl" value="1010" oninput="ng('')"></div>
 <div class="fl"><span>عرض ورق b (mm)</span><input type="number" step="any" inputmode="decimal" id="ngb" value="650" oninput="ng('')"></div>
@@ -182,8 +182,7 @@ function wcalc(){var W=wnum('wgw'),a=wnum('wga'),b=wnum('wgb'),m=document.getEle
  if(inA&&inB&&d<3){cls='ok';title='قابل قبول یا قابل قبول با عیب';
   rows=wli('مغایرت عرض','بدون تیک')+wli('عرض سفارش','بدون تغییر ('+wfa(W)+')')+wli('انتخاب نتیجه','طبق عیب‌های دیگر پک');
   why='عرض‌ها در محدوده مجازند و اختلاف کمتر از ۳ است. بسته به وجود عیب دیگر، «قابل قبول» یا «قابل قبول با عیب» را انتخاب کنید.'
- }else if(d>=3||(a<lo&&b>hi)){cls='w2';title='غیرقابل قبول، درجه ۲';var ow=m?a:W;
-  rows=wli('عرض سفارش',wfa(ow)+(m?' (نزدیک‌ترین عرض)':' (بدون تغییر)'))+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۲')+wli('کد عیب','نوسان عرض درجه دو')+wli('تعلیق ۷۰۳','لازم نیست');
+ }else if(d>=3||(a<lo&&b>hi)){cls='w2';title='غیرقابل قبول، درجه ۲';rows=wli('عرض سفارش',wfa(a)+' (کمترین مقدار اندازه‌گیری‌شده)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۲')+wli('کد عیب','نوسان عرض درجه دو')+wli('تعلیق ۷۰۳','لازم نیست');
   why=(a<lo&&b>hi)?'پک هم کمتر و هم بیشتر از تلرانس دارد.':'اختلاف عرض در پک '+wfa(d)+' میلی‌متر است (۳ یا بیشتر).'
  }else{
   if(m){cls='sus';title='تعلیق با کد ۷۰۳';
