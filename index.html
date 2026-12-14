@@ -47,7 +47,13 @@ h1{font-size:19px;margin:4px 0 10px}
 .rb{font:inherit;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
 .nt{font-size:12.5px;color:var(--mu);margin-top:12px}
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
-.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.3}
+.tabs{flex-wrap:wrap}.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.3;flex:1 1 30%}
+.trow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch}
+@media (max-width:360px){.trow{grid-template-columns:1fr 1fr}.trow .wi{grid-column:1/-1}}
+.trow .wi{font-size:18px;padding:10px;min-width:0}
+.tv{background:var(--okb);border-radius:10px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.tv.amt{background:var(--bg);border:1px solid var(--bd)}.tv small{font-size:12px;color:var(--mu)}
+.tv b{display:block;font-size:20px;color:var(--ok);direction:ltr;word-break:break-all}.tv.amt b{color:var(--tx)}
 .wl{display:block;font-size:14px;margin:8px 0 3px}.wrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.wrow>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.wrow .wl{min-height:3.4em;margin:8px 0 3px;display:flex;align-items:flex-end;line-height:1.5}.wrow .wi{height:50px;padding:0 6px;font-weight:700;font-size:22px}
 .wrow .wl{min-height:0;margin:6px 0;justify-content:center;align-items:center;font-weight:700}
 .wl i{font-style:normal;margin-inline-end:6px;opacity:.8}
@@ -67,11 +73,19 @@ h1{font-size:19px;margin:4px 0 10px}
 <body>
 <div class="w">
 <h1>ارزیابی کیفیت سطحی قلع‌اندود</h1>
-<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">عیوب سطحی</button><button id="tb1" onclick="tab(1)">موج و قایقی</button><button id="tb2" onclick="tab(2)">ناگونیایی</button><button id="tb3" onclick="tab(3)">عرض و درجه</button></div>
+<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">عیوب سطحی</button><button id="tb1" onclick="tab(1)">موج و قایقی</button><button id="tb2" onclick="tab(2)">ناگونیایی</button><button id="tb3" onclick="tab(3)">عرض و درجه</button><button id="tb4" onclick="tab(4)">تلرانس مثبت و منفی</button></div>
 <div id="p0"><div class="g" id="gr"></div>
 <div class="bst" id="bs"></div>
 <div id="ls"></div></div>
 <div id="p1" style="display:none"><div class="bst" id="bs2"></div><div id="ls2"></div></div>
+<div id="p4" style="display:none"><div class="it on"><div class="hd">محاسبه تلرانس مثبت و منفی</div><div class="bd">
+<label class="wl" for="tlp">تلرانس مثبت (%)</label>
+<div class="trow"><input class="wi" id="tlp" inputmode="decimal" autocomplete="off"><div class="tv amt"><small>مقدار تلرانس</small><b id="tlpa">—</b></div><div class="tv"><small>حداکثر مجاز</small><b id="tlmax">—</b></div></div>
+<label class="wl" for="tlt">ضخامت نامی (mm)</label>
+<input class="wi" id="tlt" inputmode="decimal" autocomplete="off">
+<label class="wl" for="tln">تلرانس منفی (%)</label>
+<div class="trow"><input class="wi" id="tln" inputmode="decimal" autocomplete="off"><div class="tv amt"><small>مقدار تلرانس</small><b id="tlna">—</b></div><div class="tv"><small>حداقل مجاز</small><b id="tlmin">—</b></div></div>
+</div></div></div>
 <div id="p3" style="display:none"><div class="it on"><div class="hd">راهنمای ثبت عرض مناسب و تعیین درجه در صورت مغایرت عرض</div><div class="bd">
 <div class="wy">تلرانس عرض: ‎+۳‎ و ‎−۰‎ میلی‌متر</div>
 <label class="wl" for="wgw">عرض سفارش (mm)</label><input class="wi" type="text" id="wgw" inputmode="numeric" autocomplete="off" placeholder="700">
@@ -168,7 +182,7 @@ function upd(){
   document.getElementById('s'+g).textContent=cnt?(pass[g]?'قابل قبول':'غیرقابل قبول'):'—'}
  var best=pass.indexOf(true);
  document.getElementById('bs').textContent=!cnt?'هنوز عیبی وارد نشده است.':(best<0?'با عیوب واردشده، شیت در هیچ‌یک از کیفیت‌های A، B و C قابل قبول نیست؛ طبق تبصرهٔ C، محصول انتخاب دوم شده و از سفارش جدا می‌شود.':'بهترین کیفیت قابل قبول با عیوب واردشده: '+GN[best])}
-function tab(k){for(var j=0;j<4;j++){document.getElementById('p'+j).style.display=j==k?'':'none';document.getElementById('tb'+j).className=j==k?'on':''}var n=document.querySelector('.rb+.nt');if(n)n.style.display=k==3?'none':''}
+function tab(k){for(var j=0;j<5;j++){document.getElementById('p'+j).style.display=j==k?'':'none';document.getElementById('tb'+j).className=j==k?'on':''}var n=document.querySelector('.rb+.nt');if(n)n.style.display=k>=3?'none':''}
 function ng(s){var q=function(i){return document.getElementById(i)},l=parseFloat(q('ngl').value),b=parseFloat(q('ngb').value),r=parseFloat(q('ngr').value),df=parseFloat(q('ngd').value),d1=Math.sqrt(l*l+b*b),a;
  if(s=='d'){var t=d1-df;a=l-Math.sqrt(t*t-b*b);r=a/b;if(isFinite(r))q('ngr').value=+r.toFixed(6)}
  else{a=b*r;df=d1-Math.sqrt((l-a)*(l-a)+b*b);q('ngd').value=isFinite(df)?+df.toFixed(4):''}
@@ -201,7 +215,23 @@ function wcalc(){var W=wnum('wgw'),a=wnum('wga'),b=wnum('wgb'),m=document.getEle
  out.innerHTML='<div class="wr '+cls+'"><h2>'+title+'</h2><ul>'+rows+'</ul><div class="wy">'+why+'</div></div>'}
 ['wgw','wga','wgb'].forEach(function(i){document.getElementById(i).addEventListener('input',wcalc)});
 document.getElementById('wgm').addEventListener('change',wcalc);
-build();ng('');
+function tnorm(s){return s.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/٫/g,'.').replace(/[٬,،%٪\s]/g,'')}
+function tnum(id){var n=parseFloat(tnorm(document.getElementById(id).value));return isNaN(n)?null:n}
+function tfmt(n){var r=Math.round(n*1e6)/1e6;return r.toLocaleString('en-US',{maximumFractionDigits:6})}
+function tcalc(){var p=tnum('tlp'),t=tnum('tlt'),n=tnum('tln'),q=function(i,v){document.getElementById(i).textContent=v},op=p!=null&&t!=null&&p>=0,on=n!=null&&t!=null&&n>=0&&n<=100;
+ q('tlmax',op?tfmt(t*(1+p/100)):'—');q('tlmin',on?tfmt(t*(1-n/100)):'—');q('tlpa',op?'+'+tfmt(t*p/100):'—');q('tlna',on?'\u2212'+tfmt(t*n/100):'—')}
+function tgroup(el){var pos=el.selectionStart!=null?el.selectionStart:el.value.length;
+ var clean=function(t){return tnorm(t).replace(/[^0-9.\-]/g,'')};
+ var keep=clean(el.value.slice(0,pos)).length,s=clean(el.value),neg=s.charAt(0)=='-';s=s.replace(/-/g,'');
+ var i=s.indexOf('.'),ip=i<0?s:s.slice(0,i),dp=i<0?null:s.slice(i+1).replace(/\./g,'');
+ ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ var v=(neg?'-':'')+ip+(dp===null?'':'.'+dp);
+ if((el.id=='tlp'||el.id=='tln')&&/\d/.test(v))v+='%';
+ el.value=v;var c=0,np=0;while(np<v.length&&c<keep){if(v.charAt(np)!==',')c++;np++}
+ try{el.setSelectionRange(np,np)}catch(e){}}
+['tlp','tlt','tln'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){tgroup(this);tcalc()})});
+document.getElementById('tlp').value='5%';document.getElementById('tln').value='7%';
+build();ng('');tcalc();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
