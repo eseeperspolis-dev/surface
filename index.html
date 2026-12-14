@@ -54,6 +54,8 @@ h1{font-size:19px;margin:4px 0 10px}
 .tv{background:var(--okb);border-radius:10px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .tv.amt{background:var(--bg);border:1px solid var(--bd)}.tv small{font-size:12px;color:var(--mu)}
 .tv b{display:block;font-size:20px;color:var(--ok);direction:ltr;word-break:break-all}.tv.amt b{color:var(--tx)}
+.wd{margin-top:12px;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:13.5px}.wd summary{cursor:pointer;font-weight:700}
+.ws{margin-top:10px}.ws>b{display:block}.ws ul{margin:4px 0 0;padding-inline-start:18px;color:var(--mu)}.ws li{margin:3px 0}.ws .bad{color:var(--no);font-weight:700}.ws .gd{color:var(--ok);font-weight:700}
 .wl{display:block;font-size:14px;margin:8px 0 3px}.wrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.wrow>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.wrow .wl{min-height:3.4em;margin:8px 0 3px;display:flex;align-items:flex-end;line-height:1.5}.wrow .wi{height:50px;padding:0 6px;font-weight:700;font-size:22px}
 .wrow .wl{min-height:0;margin:6px 0;justify-content:center;align-items:center;font-weight:700}
 .wl i{font-style:normal;margin-inline-end:6px;opacity:.8}
@@ -85,7 +87,24 @@ h1{font-size:19px;margin:4px 0 10px}
 <input class="wi" id="tlt" inputmode="decimal" autocomplete="off">
 <label class="wl" for="tln">تلرانس منفی (%)</label>
 <div class="trow"><input class="wi" id="tln" inputmode="decimal" autocomplete="off"><div class="tv amt"><small>مقدار تلرانس</small><b id="tlna">—</b></div><div class="tv"><small>حداقل مجاز</small><b id="tlmin">—</b></div></div>
-</div></div></div>
+</div></div>
+<div class="it on" style="margin-top:14px"><div class="hd">اعمال تغییر ضخامت (کنترل X-Ray)</div><div class="bd">
+<div class="wr ok" style="margin:0 0 8px"><h2>تلرانس مجاز ضخامت: همیشه ۵٪</h2><div class="wy" style="color:inherit">تلرانس ضخامت محصول قلع‌اندود همیشه ۵٪ ضخامت سفارش است. ضخامت نامی (سفارش) از کادر «ضخامت نامی» بالا گرفته می‌شود.</div></div>
+<label class="wl" for="tlm">ضخامت اندازه‌گیری‌شده با میکرومتر (mm)</label>
+<input class="wi" id="tlm" inputmode="decimal" autocomplete="off">
+<label class="wl" for="tls">تعداد شیت جداشده از هر ۱۰۰۰ شیت</label>
+<input class="wi" id="tls" inputmode="numeric" autocomplete="off">
+<label class="wl" for="tlst">اندازهٔ یک پله ضخامت (mm)</label>
+<input class="wi" id="tlst" inputmode="decimal" autocomplete="off" value="0.01">
+<div id="tlres"></div>
+<details class="wd" open><summary>دستورالعمل کامل کنترل و تنظیم ضخامت (X-Ray)</summary>
+<div class="ws"><b>۱. کنترل اولیه قبل از هر اقدام</b><ul><li>از عملکرد صحیح دستگاه X-Ray اطمینان حاصل شود.</li><li>در صورت مشاهده نوسان یا قرائت غیرعادی، ضخامت به‌صورت نمونه‌ای با میکرومتر اندازه‌گیری شود.</li><li>در صورت اختلاف بین X-Ray و میکرومتر: <span class="gd">مبنای تصمیم‌گیری = میکرومتر</span> و موضوع جهت بررسی کالیبراسیون گزارش شود.</li></ul></div>
+<div class="ws"><b>۲. شرایط اقدام فوری در خط</b><ul><li>اگر ضخامت خارج از تلرانس (۵٪ ضخامت سفارش) باشد و باعث دو‌ریخته شدن حداقل نصف پک شود:</li><li>سرعت خط برش کاهش یابد.</li><li>جداسازی انجام شود.</li><li>وضعیت به سرپرست اطلاع داده شود.</li></ul></div>
+<div class="ws"><b>۳. معیار تصمیم‌گیری بر اساس میزان جداسازی</b><ul><li>ملاک اقدام: جداسازی بیش از ۵۰٪ (بیش از ۵۰۰ شیت از هر ۱۰۰۰ شیت).</li><li><b>حالت کمتر از تلرانس:</b> بیش از ۵٪ اختلاف ← افزایش تلرانس از ۵٪ به ۷٪ و ضخامت بدون تغییر باقی بماند.</li><li>بیش از ۷٪ اختلاف ← کاهش یک پله‌ای ضخامت و تلرانس (مثال: ۰.۱۸ تنظیم به ۰.۱۷).</li><li><b>حالت بیشتر از تلرانس:</b> بیش از ۵٪ اختلاف ← افزایش یک پله‌ای ضخامت.</li><li class="bad">نکته بسیار مهم: در حالت بیشتر از تلرانس، افزایش تلرانس به ۷٪ ممنوع است.</li></ul></div>
+<div class="ws"><b>۴. ثبت و گزارش‌دهی</b><ul><li>تمامی تغییرات ضخامت و تلرانس در سیستم iSuite ثبت گردد.</li><li>موارد غیرعادی و اختلاف اندازه‌گیری گزارش شود.</li></ul></div>
+</details>
+</div></div>
+</div>
 <div id="p3" style="display:none"><div class="it on"><div class="hd">راهنمای ثبت عرض مناسب و تعیین درجه در صورت مغایرت عرض</div><div class="bd">
 <div class="wy">تلرانس عرض: ‎+۳‎ و ‎−۰‎ میلی‌متر</div>
 <label class="wl" for="wgw">عرض سفارش (mm)</label><input class="wi" type="text" id="wgw" inputmode="numeric" autocomplete="off" placeholder="700">
@@ -220,6 +239,22 @@ function tnum(id){var n=parseFloat(tnorm(document.getElementById(id).value));ret
 function tfmt(n){var r=Math.round(n*1e6)/1e6;return r.toLocaleString('en-US',{maximumFractionDigits:6})}
 function tcalc(){var p=tnum('tlp'),t=tnum('tlt'),n=tnum('tln'),q=function(i,v){document.getElementById(i).textContent=v},op=p!=null&&t!=null&&p>=0,on=n!=null&&t!=null&&n>=0&&n<=100;
  q('tlmax',op?tfmt(t*(1+p/100)):'—');q('tlmin',on?tfmt(t*(1-n/100)):'—');q('tlpa',op?'+'+tfmt(t*p/100):'—');q('tlna',on?'\u2212'+tfmt(t*n/100):'—')}
+function tadj(){var T=tnum('tlt'),m=tnum('tlm'),s=tnum('tls'),st=tnum('tlst'),out=document.getElementById('tlres');
+ if(T==null||m==null||T<=0){out.innerHTML='';return}
+ if(st==null||st<=0)st=0.01;
+ var dev=(m-T)/T*100,ad=Math.abs(dev),below=dev<0,cls,title,why='',rows='',f3=function(x){return String(Math.round(x*1000)/1000)},li=function(k,v){return '<li><span>'+k+'</span><b>'+v+'</b></li>'},ds=Math.round(dev*100)/100;
+ rows+=li('انحراف از ضخامت نامی',(ds>0?'+':'')+ds+'٪ ('+(ds==0?'بدون انحراف':below?'کمتر از نامی':'بیشتر از نامی')+')');
+ var lo=T*0.95,hi=T*1.05;rows+=li('محدوده مجاز (تلرانس ۵٪)',f3(lo)+' تا '+f3(hi))+li('وضعیت ضخامت',ad<=5?'داخل تلرانس':'خارج از تلرانس');
+ if(ad<=5){cls='ok';title='انحراف تا ۵٪، تغییری لازم نیست';rows+=li('اقدام','بدون تغییر ضخامت و تلرانس')}
+ else if(s==null){cls='w1';title='تعداد شیت جداشده را وارد کنید';why='تصمیم بر اساس میزان جداسازی گرفته می‌شود. بیش از ۵۰٪ یعنی بیش از ۵۰۰ شیت از هر ۱۰۰۰ شیت.'}
+ else{rows+=li('میزان جداسازی',(s/10)+'٪');
+  if(s>=500)rows+=li('اقدام فوری در خط','کاهش سرعت خط برش، جداسازی، اطلاع به سرپرست');
+  if(s<=500){cls='w1';title='جداسازی بیش از ۵۰٪ نیست؛ ضخامت و تلرانس تغییر نکند'}
+  else if(below&&ad>7){cls='w2';title='کاهش یک‌پله‌ای ضخامت و تلرانس';rows+=li('ضخامت جدید',f3(T-st)+' (از '+f3(T)+')')+li('محدوده مجاز جدید (تلرانس ۵٪)',f3((T-st)*0.95)+' تا '+f3((T-st)*1.05))+li('تلرانس','یک پله کاهش یابد')}
+  else if(below){cls='w1';title='افزایش تلرانس از ۵٪ به ۷٪';rows+=li('تلرانس','۷٪ (از ۵٪)')+li('محدوده با تلرانس ۷٪',f3(T*0.93)+' تا '+f3(T*1.07))+li('ضخامت','بدون تغییر ('+f3(T)+')')}
+  else{cls='w2';title='افزایش یک‌پله‌ای ضخامت';rows+=li('ضخامت جدید',f3(T+st)+' (از '+f3(T)+')')+li('محدوده مجاز جدید (تلرانس ۵٪)',f3((T+st)*0.95)+' تا '+f3((T+st)*1.05))}}
+ if(!below&&ad>5)why+=(why?' ':'')+'در حالت بیشتر از تلرانس، افزایش تلرانس به ۷٪ ممنوع است.';
+ out.innerHTML='<div class="wr '+cls+'"><h2>'+title+'</h2><ul>'+rows+'</ul><div class="wy">'+why+'</div></div>'}
 function tgroup(el){var pos=el.selectionStart!=null?el.selectionStart:el.value.length;
  var clean=function(t){return tnorm(t).replace(/[^0-9.\-]/g,'')};
  var keep=clean(el.value.slice(0,pos)).length,s=clean(el.value),neg=s.charAt(0)=='-';s=s.replace(/-/g,'');
@@ -229,9 +264,10 @@ function tgroup(el){var pos=el.selectionStart!=null?el.selectionStart:el.value.l
  if((el.id=='tlp'||el.id=='tln')&&/\d/.test(v))v+='%';
  el.value=v;var c=0,np=0;while(np<v.length&&c<keep){if(v.charAt(np)!==',')c++;np++}
  try{el.setSelectionRange(np,np)}catch(e){}}
-['tlp','tlt','tln'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){tgroup(this);tcalc()})});
+['tlp','tlt','tln'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){tgroup(this);tcalc();tadj()})});
+['tlm','tls','tlst'].forEach(function(id){document.getElementById(id).addEventListener('input',tadj)});
 document.getElementById('tlp').value='5%';document.getElementById('tln').value='7%';
-build();ng('');tcalc();
+build();ng('');tcalc();tadj();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
