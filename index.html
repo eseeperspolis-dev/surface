@@ -73,7 +73,7 @@ summary{font-weight:700}
 <div id="cf"></div>
 <input type="file" id="xf" accept=".xlsx" hidden>
 <div id="mp"></div>
-<p class="note" style="margin:8px 0 0">برای هر فایل، محصول (نوع فروش) را انتخاب کنید تا بتوانید بر اساس محصول فیلتر کنید. بارگذاری اول هر محصول همهٔ ردیف‌ها را می‌گیرد. در به‌روزرسانی‌های بعدی همان محصول، ردیفی که مشتری، گرید، مصرف نهایی، ابعاد، رنگ، فیلم، شماره سفارش و تاریخ‌هایش از قبل هست تکراری حساب می‌شود (تناژ مقایسه نمی‌شود) و فقط ردیف‌های تازه اضافه می‌شوند.</p>
+<p class="note" style="margin:8px 0 0">نوع فروش را به چند روش می‌توان مشخص کرد: ۱) در فایل اکسل ستونی با عنوان «نوع فروش» بگذارید و در هر ردیف یکی از پنج مقدار «فروش اسیدشویی»، «فروش خام»، «فروش گالوانیزه و رنگی»، «فروش محصولات سرد» یا «فروش محصولات قلع اندود» را بنویسید (نوشتن کوتاه مثل «اسیدشویی» هم پذیرفته می‌شود)؛ ۲) نام فایل را شامل نوع فروش بگذارید، مثلاً «فروش اسیدشویی 1405.xlsx»؛ ۳) یا هنگام بارگذاری، محصول کل فایل را از لیست انتخاب کنید. در به‌روزرسانی‌های بعدی هر محصول، ردیفی که مشتری، گرید، مصرف نهایی، ابعاد، رنگ، فیلم، شماره سفارش و تاریخ‌هایش از قبل هست تکراری حساب می‌شود (تناژ مقایسه نمی‌شود) و فقط ردیف‌های تازه اضافه می‌شوند.</p>
 </details>
 <div class="card">
 <label for="fpr">محصول (نوع فروش)</label><select id="fpr"></select>
@@ -192,6 +192,7 @@ const FIELDS=[
 ['t','ضخامت',1,['ضخامت','thickness']],
 ['w','عرض',1,['عرض','width']],
 ['l','طول',0,['طول','length']],
+['pr','نوع فروش (ستون محصول)',0,['نوع فروش','محصول','product','sales type','گروه فروش','نوع محصول']],
 ['o','تناژ ثبت سفارش',0,['ordered','تناژ ثبت سفارش','تناژ سفارش','تناژ ثبت','order qty','order tonnage']],
 ['n','شماره سفارش',0,['شماره سفارش','order no','order number','orderno','order_no','ord no','ord.no']],
 ['rd','تاریخ ثبت سفارش',0,['تاریخ ثبت سفارش','تاریخ ثبت','order date','orderdate','orderdatefarsi','registerdatefarsi','registrationdatefarsi']],
@@ -201,6 +202,14 @@ const FIELDS=[
 ['fl','فیلم (رنگی / گالوانیزه)',0,['فیلم','film']]];
 const PRODS=['فروش اسیدشویی','فروش خام','فروش گالوانیزه و رنگی','فروش محصولات سرد','فروش محصولات قلع اندود'];
 const pr0=r=>r[13]==null?null:r[13];
+const PNK=s=>NH(s).replace(/[\u200c\s]/g,'').replace(/^فروش/,'').replace(/^محصولات/,'');
+const PAL={'اسیدشویی':0,'خام':1,'گالوانیزهورنگی':2,'گالوانیزه':2,'رنگی':2,'سرد':3,'قلعاندود':4,'قلع':4};
+const detectProd=name=>{
+ const z=NH(String(name).replace(/\.[^.]+$/,'')).replace(/[\u200c\s_\-.()]/g,''),fr=z.includes('فروش'),hit=new Set();
+ if(z.includes('اسیدشویی'))hit.add(0);if(z.includes('قلعاندود'))hit.add(4);if(z.includes('گالوانیزه'))hit.add(2);
+ if(fr&&z.includes('خام'))hit.add(1);if(fr&&z.includes('رنگی'))hit.add(2);if(fr&&z.includes('سرد'))hit.add(3);
+ return hit.size===1?PRODS[[...hit][0]]:''};
+const normProd=v=>{const i=PAL[PNK(v)];return i==null?null:PRODS[i]};
 let SAVED={map:null,unit:'kg',prod:''},TS=null,RAW=[],IMP=null;
 /* row layout: 0 customer,1 grade,2 end-use code,3 thickness,4 width,5 length,6 ordered(t),7 order no,8 order date,9 delivery date,10 delivered(t),11 color,12 film */
 function guess(H){
@@ -211,25 +220,27 @@ function guess(H){
   m[k]=i}
  return m}
 function convert(P,map,unit,prod){
- const out=[];let skipped=0;const k=unit==='t'?1:0.001;
+ const out=[],unk=new Set();let skipped=0;const k=unit==='t'?1:0.001;
  const at=(x,key)=>map[key]>=0?x[map[key]]:null;
  for(const x of P.rows){
   const c=at(x,'c'),cs=c==null?'':String(c).trim();if(!cs)continue;
   const g=String(at(x,'g')==null?'':at(x,'g')).trim(),e=num(at(x,'e')),t=Math.round(num(at(x,'t'))*1000)/1000,w=num(at(x,'w'));
   const lv=at(x,'l'),l=lv==null||lv===''?null:num(lv);
   if(!g||!isFinite(e)||!isFinite(t)||!isFinite(w)||(l!==null&&!isFinite(l))){skipped++;continue}
+  let pd=prod||null;const pv=at(x,'pr');
+  if(pv!=null&&String(pv).trim()!==''){pd=normProd(pv);if(!pd){unk.add(String(pv).trim());skipped++;continue}}
   const tn=key=>{const v=at(x,key);if(v==null||v==='')return null;const n=num(v);return isFinite(n)?Math.round(n*k*1000)/1000:null};
   const st=key=>{const v=at(x,key);if(v==null||String(v).trim()==='')return null;return typeof v==='number'?String(v):String(v).trim()};
   const o=tn('o');
-  out.push([cs,g,e,t,w,l,o==null?0:o,st('n'),fmtDate(at(x,'rd')),fmtDate(at(x,'dd')),tn('dq'),st('co'),st('fl'),prod||null])}
- return{rows:out,skipped}}
+  out.push([cs,g,e,t,w,l,o==null?0:o,st('n'),fmtDate(at(x,'rd')),fmtDate(at(x,'dd')),tn('dq'),st('co'),st('fl'),pd])}
+ return{rows:out,skipped,unk}}
 const KY=r=>[r[0],r[1],r[2],r[3],r[4],r[5]==null?'-':r[5],r[11]==null?'-':r[11],r[12]==null?'-':r[12],r[7]==null?'-':r[7],r[8]==null?'-':r[8],r[9]==null?'-':r[9],r[13]==null?'-':r[13]].join('|');
 const DK=r=>[r[3],r[4],r[5]==null?'-':r[5]].join('|');
-function diffRows(rows,prod){
- const have=new Set(RAW.filter(r=>pr0(r)===(prod||null)).map(KY)),cs=new Set(RAW.map(r=>r[0])),gs=new Set(RAW.map(r=>r[1])),es=new Set(RAW.map(r=>r[2])),ds=new Set(RAW.map(DK));
+function diffRows(rows){
+ const have=new Set(RAW.map(KY)),cats=new Set(RAW.map(pr0)),cs=new Set(RAW.map(r=>r[0])),gs=new Set(RAW.map(r=>r[1])),es=new Set(RAW.map(r=>r[2])),ds=new Set(RAW.map(DK));
  const d={fresh:[],c:new Set(),g:new Set(),e:new Set(),d:new Set(),total:rows.length};
  for(const r of rows){
-  if(have.size){const k=KY(r);if(have.has(k))continue;have.add(k)}
+  if(cats.has(pr0(r))){const k=KY(r);if(have.has(k))continue;have.add(k)}
   d.fresh.push(r);if(!cs.has(r[0]))d.c.add(r[0]);if(!gs.has(r[1]))d.g.add(r[1]);if(!es.has(r[2]))d.e.add(r[2]);
   const dk=DK(r);if(!ds.has(dk))d.d.add(dk)}
  return d}
@@ -330,20 +341,21 @@ const lst=(a,f=x=>x,m=12)=>{a=[...a];return a.slice(0,m).map(x=>esc(f(x))).join(
 async function onFile(f){
  $('mp').innerHTML='<div class="msg">در حال خواندن فایل…</div>';
  try{const P=await parseXlsx(await f.arrayBuffer());
-  IMP={P,name:f.name,map:guess(P.headers),unit:SAVED.unit||'kg',prod:SAVED.prod||''};showImport()}
+  const det=detectProd(f.name);IMP={P,name:f.name,map:guess(P.headers),unit:SAVED.unit||'kg',prod:det||SAVED.prod||'',det:!!det};showImport()}
  catch(e){IMP=null;$('mp').innerHTML='<div class="msg err">'+esc(e.message||e)+'</div>'}}
 function showImport(){
  const{P,name,map}=IMP;
- let s='<div class="sum"><b>'+esc(name)+'</b> — '+NF(P.rows.length)+' ردیف داده. ستون‌های فایل را به فیلدهای برنامه وصل کنید (موارد پیش‌فرض خودکار تشخیص داده شده‌اند؛ * یعنی الزامی):</div><label for="m_prod">محصول (نوع فروش) این فایل *</label><select id="m_prod"><option value="">\u2014 انتخاب کنید \u2014</option>'+PRODS.map(p=>'<option value="'+p+'"'+(IMP.prod===p?' selected':'')+'>'+p+'</option>').join('')+'</select><div class="mg">';
+ let s='<div class="sum"><b>'+esc(name)+'</b> — '+NF(P.rows.length)+' ردیف داده. ستون‌های فایل را به فیلدهای برنامه وصل کنید (موارد پیش‌فرض خودکار تشخیص داده شده‌اند؛ * یعنی الزامی):</div><label for="m_prod">محصول (نوع فروش) این فایل <span class="note">(از نام فایل یا ستون «نوع فروش» هم تشخیص داده می‌شود)</span></label><select id="m_prod"><option value="">\u2014 انتخاب کنید \u2014</option>'+PRODS.map(p=>'<option value="'+p+'"'+(IMP.prod===p?' selected':'')+'>'+p+'</option>').join('')+'</select><div class="msg" id="pn"></div><div class="mg">';
  for(const[k,l,req]of FIELDS){
   s+='<label for="m_'+k+'">'+l+(req?' *':'')+'</label><select data-f="'+k+'" id="m_'+k+'"><option value="-1">\u2014 ندارد \u2014</option>'+
    P.headers.map((h,i)=>h?'<option value="'+i+'"'+(map[k]===i?' selected':'')+'>'+esc(h)+'</option>':'').join('')+'</select>'}
  s+='</div><label for="m_unit">واحد مقادیر تناژ در فایل</label><select id="m_unit"><option value="kg"'+(IMP.unit==='kg'?' selected':'')+'>کیلوگرم</option><option value="t"'+(IMP.unit==='t'?' selected':'')+'>تن</option></select><div id="pv"></div>';
  $('mp').innerHTML=s;preview()}
 function preview(){
- const miss=FIELDS.filter(([k,,req])=>req&&!(IMP.map[k]>=0)).map(f=>f[1]);if(!IMP.prod)miss.unshift('محصول (نوع فروش)');
+ $('pn').textContent=IMP.det?'✓ محصول از روی نام فایل تشخیص داده شد؛ در صورت لزوم تغییر دهید.':'';
+ const miss=FIELDS.filter(([k,,req])=>req&&!(IMP.map[k]>=0)).map(f=>f[1]);if(!IMP.prod&&!(IMP.map.pr>=0))miss.unshift('محصول (نوع فروش) یا ستون نوع فروش');
  if(miss.length){IMP.res=null;$('pv').innerHTML='<div class="msg err">موارد الزامی تکمیل نشده: '+esc(miss.join('\u060c '))+'</div>';return}
- const conv=convert(IMP.P,IMP.map,IMP.unit,IMP.prod),d=diffRows(conv.rows,IMP.prod),first=!RAW.some(r=>pr0(r)===IMP.prod),legacy=RAW.filter(r=>r[13]==null).length;IMP.res={conv,d};
+ const conv=convert(IMP.P,IMP.map,IMP.unit,IMP.prod),d=diffRows(conv.rows),fc=new Set(conv.rows.map(pr0)),first=![...fc].some(c=>RAW.some(r=>pr0(r)===c)),cl=[...fc].map(c=>c||'بدون محصول').join('\u060c '),legacy=RAW.filter(r=>r[13]==null).length;IMP.res={conv,d};
  let s='<div class="sum"><div>ردیف خوانده‌شده: <b>'+NF(d.total)+'</b>'+(conv.skipped?' (ردیف ناقص ردشده: '+conv.skipped+')':'')+'</div>'+
   '<div>'+(first?'ردیف قابل بارگذاری':'ردیف جدید')+': <b>'+NF(d.fresh.length)+'</b>'+(first?'':' \u2014 تکراری (ردشده): <b>'+NF(d.total-d.fresh.length)+'</b>')+'</div>';
  if(!first){
@@ -352,22 +364,23 @@ function preview(){
   if(d.e.size)s+='<div>مصرف نهایی جدید ('+d.e.size+'): <span class="ls">'+lst(d.e,ebl)+'</span></div>';
   if(d.d.size)s+='<div>ابعاد جدید ('+d.d.size+'): <span class="ls">'+lst(d.d,k=>k.replace(/\|/g,'\u00d7'),8)+'</span></div>';
   if(!d.fresh.length)s+='<div>همهٔ ردیف‌های این فایل تکراری است و چیزی اضافه نمی‌شود.</div>'}
+ if(conv.unk&&conv.unk.size)s+='<div class="err">نوع فروش ناشناخته (این ردیف‌ها رد شدند): '+lst(conv.unk)+'</div>';
  s+='</div><div class="row"><button class="btn" id="ba"'+(d.fresh.length?'':' disabled')+'>'+(first?'بارگذاری '+NF(d.fresh.length)+' ردیف':'افزودن '+NF(d.fresh.length)+' ردیف جدید')+'</button>'+
-  (first?'':'<button class="btn alt" id="br">جایگزینی داده این محصول ('+NF(conv.rows.length)+' ردیف)</button>')+'<button class="btn alt" id="bc">لغو</button></div>'+(legacy?'<div class="msg" style="margin-top:8px">'+NF(legacy)+' ردیف قبلی بدون محصول است. <button class="btn alt" id="bl">انتساب آن‌ها به «'+IMP.prod+'»</button></div>':'');
+  (first?'':'<button class="btn alt" id="br">جایگزینی داده '+(fc.size>1?'محصولات این فایل':'این محصول')+' ('+NF(conv.rows.length)+' ردیف)</button>')+'<button class="btn alt" id="bc">لغو</button></div>'+(legacy&&IMP.prod?'<div class="msg" style="margin-top:8px">'+NF(legacy)+' ردیف قبلی بدون محصول است. <button class="btn alt" id="bl">انتساب آن‌ها به «'+IMP.prod+'»</button></div>':'');
  $('pv').innerHTML=s;
  if($('bl'))$('bl').onclick=async()=>{const pd=IMP.prod;RAW.forEach(r=>{if(r[13]==null)r[13]=pd});await kvSet('db',{rows:RAW,map:SAVED.map,unit:SAVED.unit,prod:SAVED.prod,ts:TS});refresh(true);preview()};
  $('ba').onclick=()=>commit(d.fresh,false);
- if($('br'))$('br').onclick=()=>ask('جایگزینی داده «'+IMP.prod+'»: فقط ردیف‌های فعلی همین محصول حذف و با ردیف‌های این فایل ('+NF(conv.rows.length)+' ردیف) جایگزین می‌شود؛ داده محصولات دیگر دست نمی‌خورد. ادامه می‌دهید؟','Yes, replace this product',()=>commit(conv.rows,true));
+ if($('br'))$('br').onclick=()=>ask('جایگزینی داده «'+cl+'»: فقط ردیف‌های فعلی همین محصول حذف و با ردیف‌های این فایل ('+NF(conv.rows.length)+' ردیف) جایگزین می‌شود؛ داده محصولات دیگر دست نمی‌خورد. ادامه می‌دهید؟','Yes, replace this product',()=>commit(conv.rows,true));
  $('bc').onclick=()=>{IMP=null;$('mp').innerHTML=''}}
 async function commit(rows,replace){
- const pd=IMP.prod;RAW=replace?RAW.filter(r=>pr0(r)!==pd).concat(rows):RAW.concat(rows);
+ const pd=IMP.prod,fc=new Set(rows.map(pr0));RAW=replace?RAW.filter(r=>!fc.has(pr0(r))).concat(rows):RAW.concat(rows);
  SAVED={map:Object.fromEntries(FIELDS.map(([k])=>[k,IMP.map[k]>=0?IMP.P.headers[IMP.map[k]]:null])),unit:IMP.unit,prod:pd};TS=Date.now();
  const n=rows.length;IMP=null;
  const ok=await kvSet('db',{rows:RAW,map:SAVED.map,unit:SAVED.unit,prod:SAVED.prod,ts:TS});
  refresh(true);
- $('mp').innerHTML='<div class="msg'+(ok?'':' err')+'">'+(ok?'\u2713 '+NF(n)+' ردیف '+(replace?'جایگزین شد':'اضافه شد')+' برای «'+pd+'»'+'. داده فقط روی همین دستگاه ذخیره شده است.':'ذخیره روی دستگاه ناموفق بود (حافظهٔ مرورگر پر یا غیرفعال است)؛ داده فقط تا بستن صفحه می‌ماند.')+'</div>'}
+ $('mp').innerHTML='<div class="msg'+(ok?'':' err')+'">'+(ok?'\u2713 '+NF(n)+' ردیف '+(replace?'جایگزین شد':'اضافه شد')+(fc.size===1?' برای «'+([...fc][0]||'بدون محصول')+'»':'')+'. داده فقط روی همین دستگاه ذخیره شده است.':'ذخیره روی دستگاه ناموفق بود (حافظهٔ مرورگر پر یا غیرفعال است)؛ داده فقط تا بستن صفحه می‌ماند.')+'</div>'}
 $('mp').addEventListener('change',ev=>{const t=ev.target;if(!IMP)return;
- if(t.dataset&&t.dataset.f)IMP.map[t.dataset.f]=+t.value;else if(t.id==='m_unit')IMP.unit=t.value;else if(t.id==='m_prod')IMP.prod=t.value;else return;preview()});
+ if(t.dataset&&t.dataset.f)IMP.map[t.dataset.f]=+t.value;else if(t.id==='m_unit')IMP.unit=t.value;else if(t.id==='m_prod'){IMP.prod=t.value;IMP.det=false}else return;preview()});
 $('xb').onclick=()=>$('xf').click();
 $('xf').onchange=ev=>{const f=ev.target.files[0];ev.target.value='';if(f)onFile(f)};
 function ask(msg,yes,fn){

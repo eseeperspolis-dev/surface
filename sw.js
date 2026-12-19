@@ -1,4 +1,4 @@
-const V='ncr-v3',SC=self.registration.scope;
+const V='ncr-v5',SC=self.registration.scope;
 const FILES=['','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'].map(f=>new URL(f,SC).href);
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.allSettled(FILES.map(u=>c.add(new Request(u,{cache:'reload'}))))));
