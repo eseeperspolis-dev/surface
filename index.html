@@ -1,275 +1,429 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="theme-color" content="#10253b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f5fbf">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="کیفیت سطحی">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<title>ارزیابی کیفیت سطحی قلع‌اندود</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نورد سرد">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>تحلیل مشتریان نورد سرد</title>
+<meta name="claude:search" content="ابزار موبایلی برای دیدن تعداد مدل ابعاد، مصرف نهایی، مشتری، سفارش و تناژ هر مشتری نورد سرد (قلع‌اندود، رنگی، گالوانیزه). داده را هر کاربر از فایل اکسل خودش روی دستگاه بارگذاری می‌کند.">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mu:#5f6b76;--bd:#dde1e6;--ok:#157347;--okb:#e3f4ea;--no:#b42318;--nob:#fde8e6;--ac:#1f5fbf}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1e2327;--tx:#eceff2;--mu:#98a4af;--bd:#333b42;--ok:#5fd18f;--okb:#17301f;--no:#ff8b80;--nob:#3a1b18;--ac:#7db1ff}}
-:root[data-theme="dark"]{--bg:#14171a;--card:#1e2327;--tx:#eceff2;--mu:#98a4af;--bd:#333b42;--ok:#5fd18f;--okb:#17301f;--no:#ff8b80;--nob:#3a1b18;--ac:#7db1ff}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef1f3;--card:#fff;--ink:#1b2a34;--mut:#5d6e7a;--line:#d5dce1;--acc:#0e6f7e;--acc2:#b9770e;--hd:#10253b;--hdt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--card:#18232b;--ink:#e6edf1;--mut:#93a4af;--line:#2b3a44;--acc:#4fc0d0;--acc2:#e3a64a;--hd:#0a1a2b;--hdt:#e6edf1}}
+:root[data-theme="dark"]{--bg:#10181e;--card:#18232b;--ink:#e6edf1;--mut:#93a4af;--line:#2b3a44;--acc:#4fc0d0;--acc2:#e3a64a;--hd:#0a1a2b;--hdt:#e6edf1}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
-.w{max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:19px;margin:4px 0 10px}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.g button{font:inherit;padding:8px 4px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;line-height:1.3}
-.g button b{font-size:22px;display:block}
-.g button small{font-size:12px}
-.g button.on{border-color:var(--ac)}
-.g button.p{background:var(--okb);color:var(--ok)}
-.g button.f{background:var(--nob);color:var(--no)}
-.bst{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-size:14px}
-.it{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;border-right-width:5px;border-right-color:var(--bd)}
-.it.ok{border-right-color:var(--ok)}.it.no{border-right-color:var(--no)}
-.hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
-.hd label{flex:1;display:flex;align-items:center;gap:8px;cursor:pointer}
-.hd input{width:20px;height:20px}
-.t{font-size:12px;padding:1px 9px;border-radius:99px;font-weight:400}
-.ok .t{background:var(--okb);color:var(--ok)}.no .t{background:var(--nob);color:var(--no)}
-.bd{display:none;margin-top:8px}
-.it.on .bd{display:block}
-.fl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:13.5px}
-.fl input[type=number],.fl select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:48%;min-width:0}
-.fl input[type=checkbox]{width:20px;height:20px}
-.rs{font-size:13px;color:var(--no);margin-top:6px}
-.rs.g2{color:var(--ok)}
-.rb{font:inherit;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
-.nt{font-size:12.5px;color:var(--mu);margin-top:12px}
-.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
-.tabs{flex-wrap:wrap}.tabs button{font-size:12.5px;padding:8px 2px;line-height:1.3;flex:1 1 30%}
-.trow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch}
-@media (max-width:360px){.trow{grid-template-columns:1fr 1fr}.trow .wi{grid-column:1/-1}}
-.trow .wi{font-size:18px;padding:10px;min-width:0}
-.tv{background:var(--okb);border-radius:10px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.tv.amt{background:var(--bg);border:1px solid var(--bd)}.tv small{font-size:12px;color:var(--mu)}
-.tv b{display:block;font-size:20px;color:var(--ok);direction:ltr;word-break:break-all}.tv.amt b{color:var(--tx)}
-.wd{margin-top:12px;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:13.5px}.wd summary{cursor:pointer;font-weight:700}
-.ws{margin-top:10px}.ws>b{display:block}.ws ul{margin:4px 0 0;padding-inline-start:18px;color:var(--mu)}.ws li{margin:3px 0}.ws .bad{color:var(--no);font-weight:700}.ws .gd{color:var(--ok);font-weight:700}
-.wl{display:block;font-size:14px;margin:8px 0 3px}.wrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.wrow>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.wrow .wl{min-height:3.4em;margin:8px 0 3px;display:flex;align-items:flex-end;line-height:1.5}.wrow .wi{height:50px;padding:0 6px;font-weight:700;font-size:22px}
-.wrow .wl{min-height:0;margin:6px 0;justify-content:center;align-items:center;font-weight:700}
-.wl i{font-style:normal;margin-inline-end:6px;opacity:.8}
-.wsec{margin:16px 0 4px;padding-top:12px;border-top:1px dashed var(--bd);font-size:14px;font-weight:700;text-align:center}
-.wi.vok{color:var(--ok);border-color:var(--ok);background:var(--okb)}
-.wi.vbad{color:var(--no);border-color:var(--no);background:var(--nob)}
-.wi{width:100%;font:inherit;font-size:20px;padding:8px 10px;border:1.5px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);text-align:center;direction:ltr}
-.wc{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px}.wc input{width:20px;height:20px;margin-top:3px}
-.wy{font-size:13px;color:var(--mu);margin-top:8px}
-.wr{border-radius:10px;padding:12px;border:1.5px solid;margin-top:10px}.wr h2{margin:0 0 4px;font-size:17px}
-.wr.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.wr.w2{background:var(--nob);border-color:var(--no);color:var(--no)}
-.wr.w1{background:#fbefd5;border-color:#8a5a00;color:#8a5a00}.wr.sus{background:#e9e6fa;border-color:#4a3f9a;color:#4a3f9a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wr.w1{background:#3a2d10;border-color:#f0bf5a;color:#f0bf5a}:root:not([data-theme="light"]) .wr.sus{background:#2a2650;border-color:#b4aaf5;color:#b4aaf5}}
-.wr ul{list-style:none;margin:8px 0 0;padding:0;color:var(--tx)}.wr li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--bd);font-size:14px}.wr li b{text-align:left}
-</style>
-</head>
-<body>
-<div class="w">
-<h1>ارزیابی کیفیت سطحی قلع‌اندود</h1>
-<div class="tabs"><button id="tb0" class="on" onclick="tab(0)">عیوب سطحی</button><button id="tb1" onclick="tab(1)">موج و قایقی</button><button id="tb2" onclick="tab(2)">ناگونیایی</button><button id="tb3" onclick="tab(3)">عرض و درجه</button><button id="tb4" onclick="tab(4)">تلرانس مثبت و منفی</button></div>
-<div id="p0"><div class="g" id="gr"></div>
-<div class="bst" id="bs"></div>
-<div id="ls"></div></div>
-<div id="p1" style="display:none"><div class="bst" id="bs2"></div><div id="ls2"></div></div>
-<div id="p4" style="display:none"><div class="it on"><div class="hd">محاسبه تلرانس مثبت و منفی</div><div class="bd">
-<label class="wl" for="tlp">تلرانس مثبت (%)</label>
-<div class="trow"><input class="wi" id="tlp" inputmode="decimal" autocomplete="off"><div class="tv amt"><small>مقدار تلرانس</small><b id="tlpa">—</b></div><div class="tv"><small>حداکثر مجاز</small><b id="tlmax">—</b></div></div>
-<label class="wl" for="tlt">ضخامت نامی (mm)</label>
-<input class="wi" id="tlt" inputmode="decimal" autocomplete="off">
-<label class="wl" for="tln">تلرانس منفی (%)</label>
-<div class="trow"><input class="wi" id="tln" inputmode="decimal" autocomplete="off"><div class="tv amt"><small>مقدار تلرانس</small><b id="tlna">—</b></div><div class="tv"><small>حداقل مجاز</small><b id="tlmin">—</b></div></div>
-</div></div>
-<div class="it on" style="margin-top:14px"><div class="hd">اعمال تغییر ضخامت (کنترل X-Ray)</div><div class="bd">
-<div class="wr ok" style="margin:0 0 8px"><h2>تلرانس مجاز ضخامت: همیشه ۵٪</h2><div class="wy" style="color:inherit">تلرانس ضخامت محصول قلع‌اندود همیشه ۵٪ ضخامت سفارش است. ضخامت نامی (سفارش) از کادر «ضخامت نامی» بالا گرفته می‌شود. <b>اگر ضخامت کمتر از تلرانس بود و مشمول دستورالعمل جدید شد، فقط در حالت «کمتر از تلرانس» مجاز به تغییر تلرانس از ۵٪ به ۷٪ هستیم.</b></div></div>
-<label class="wl" for="tlm">ضخامت اندازه‌گیری‌شده با میکرومتر (mm)</label>
-<input class="wi" id="tlm" inputmode="decimal" autocomplete="off">
-<label class="wl" for="tls">تعداد شیت جداشده از هر ۱۰۰۰ شیت</label>
-<input class="wi" id="tls" inputmode="numeric" autocomplete="off">
-<label class="wl" for="tlst">اندازهٔ یک پله ضخامت (mm)</label>
-<input class="wi" id="tlst" inputmode="decimal" autocomplete="off" value="0.01">
-<div id="tlres"></div>
-<details class="wd" open><summary>دستورالعمل کامل کنترل و تنظیم ضخامت (X-Ray)</summary>
-<div class="ws"><b>۱. کنترل اولیه قبل از هر اقدام</b><ul><li>از عملکرد صحیح دستگاه X-Ray اطمینان حاصل شود.</li><li>در صورت مشاهده نوسان یا قرائت غیرعادی، ضخامت به‌صورت نمونه‌ای با میکرومتر اندازه‌گیری شود.</li><li>در صورت اختلاف بین X-Ray و میکرومتر: <span class="gd">مبنای تصمیم‌گیری = میکرومتر</span> و موضوع جهت بررسی کالیبراسیون گزارش شود.</li></ul></div>
-<div class="ws"><b>۲. شرایط اقدام فوری در خط</b><ul><li>اگر ضخامت خارج از تلرانس (۵٪ ضخامت سفارش) باشد و باعث دو‌ریخته شدن حداقل نصف پک شود:</li><li>سرعت خط برش کاهش یابد.</li><li>جداسازی انجام شود.</li><li>وضعیت به سرپرست اطلاع داده شود.</li></ul></div>
-<div class="ws"><b>۳. معیار تصمیم‌گیری بر اساس میزان جداسازی</b><ul><li>ملاک اقدام: جداسازی بیش از ۵۰٪ (بیش از ۵۰۰ شیت از هر ۱۰۰۰ شیت).</li><li><b>حالت کمتر از تلرانس:</b> بیش از ۵٪ اختلاف ← افزایش تلرانس از ۵٪ به ۷٪ و ضخامت بدون تغییر باقی بماند.</li><li>بیش از ۷٪ اختلاف ← کاهش یک پله‌ای ضخامت و تلرانس (مثال: ۰.۱۸ تنظیم به ۰.۱۷).</li><li><b>حالت بیشتر از تلرانس:</b> بیش از ۵٪ اختلاف ← افزایش یک پله‌ای ضخامت.</li><li class="bad">نکته بسیار مهم: در حالت بیشتر از تلرانس، افزایش تلرانس به ۷٪ ممنوع است.</li></ul></div>
-<div class="ws"><b>۴. ثبت و گزارش‌دهی</b><ul><li>تمامی تغییرات ضخامت و تلرانس در سیستم iSuite ثبت گردد.</li><li>موارد غیرعادی و اختلاف اندازه‌گیری گزارش شود.</li></ul></div>
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Vazirmatn,Tahoma,"Segoe UI",Arial,sans-serif}
+header{background:var(--hd);color:var(--hdt);padding:14px 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:4px solid;border-image:linear-gradient(to left,#2f9e6a 0 16.6%,#f2c230 0 33.3%,#e24a2c 0 50%,#9a2f78 0 66.6%,#cfd6dc 0 83.3%,#2fb3e6 0) 1}
+.mk{width:46px;height:46px;flex:none}header div{min-width:0}
+h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.75}
+main{padding:12px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}label:first-child{margin-top:0}
+select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.reset{margin-top:10px;background:none;border:0;color:var(--acc);padding:4px 0;font-size:13px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.big b{display:block;font-size:34px;line-height:1.2;color:var(--acc)}.big div+div b{color:var(--acc2)}
+.big span{font-size:13px;color:var(--mut)}
+.sub{display:flex;gap:16px;font-size:13px;color:var(--mut);margin:0 4px 12px}.sub b{color:var(--ink)}
+.tabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--card)}
+.tabs button{flex:1;padding:10px;border:0;background:none;color:var(--mut);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:center;white-space:nowrap}
+th{background:var(--hd);color:var(--hdt);font-size:12px;position:sticky;top:0}
+tr+tr td{border-top:1px solid var(--line)}
+.eu{white-space:normal;min-width:170px}.en{display:block;font-weight:700;font-size:12px;text-align:center}.fa{display:block;font-size:12px;color:var(--mut)}.eu .en:not(:first-child){margin-top:6px}
+.hb{margin-inline-start:auto;font:inherit;font-size:12px;color:var(--hdt);background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer;flex:none}
+.db h2{font-size:15px;margin:0 0 6px}.msg{font-size:13px;color:var(--mut)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn.alt{background:none;color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.alt),:root:not([data-theme="light"]) .tabs button[aria-selected=true]{color:#06222a}}
+:root[data-theme="dark"] .btn:not(.alt),:root[data-theme="dark"] .tabs button[aria-selected=true]{color:#06222a}
+.sum{font-size:13px;line-height:1.9;margin-top:10px}.sum b{color:var(--acc2)}.sum .ls{color:var(--mut)}.err{color:#c0392b}
+input[type=text],input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--acc)}
+.sort{cursor:pointer;user-select:none}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin:10px 4px}
+
+[hidden]{display:none!important}
+.warn{border:1px solid #c0392b;background:rgba(192,57,43,.09);border-radius:8px;padding:10px;margin-top:10px;font-size:14px;line-height:1.7}
+.btn.danger{background:#c0392b;border-color:#c0392b;color:#fff!important}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.kp b{display:block;font-size:18px}.kp span{font-size:12px;color:var(--mut)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center;margin:10px 0}.mg label{margin:0}
+td.wr{white-space:normal;min-width:150px}
+summary{font-weight:700}
+</style></head><body>
+<header><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><polygon points="0.0,50.4 50.0,79.3 50.0,83.7 0.0,54.8" fill="#21714c"/><polygon points="100.0,50.4 50.0,79.3 50.0,83.7 100.0,54.8" fill="#185237"/><polygon points="50.0,21.5 100.0,50.4 50.0,79.3 0.0,50.4" fill="#2f9e6a"/><polygon points="6.3,45.6 50.0,70.8 50.0,75.2 6.3,50.0" fill="#ae8b22"/><polygon points="93.7,45.6 50.0,70.8 50.0,75.2 93.7,50.0" fill="#7d6418"/><polygon points="50.0,20.4 93.7,45.6 50.0,70.8 6.3,45.6" fill="#f2c230"/><polygon points="12.7,40.8 50.0,62.3 50.0,66.7 12.7,45.2" fill="#a2351f"/><polygon points="87.3,40.8 50.0,62.3 50.0,66.7 87.3,45.2" fill="#752616"/><polygon points="50.0,19.2 87.3,40.8 50.0,62.3 12.7,40.8" fill="#e24a2c"/><polygon points="19.0,36.0 50.0,53.8 50.0,58.3 19.0,40.4" fill="#6e2156"/><polygon points="81.0,36.0 50.0,53.8 50.0,58.3 81.0,40.4" fill="#50183e"/><polygon points="50.0,18.1 81.0,36.0 50.0,53.8 19.0,36.0" fill="#9a2f78"/><polygon points="25.0,31.7 50.0,46.2 50.0,50.0 25.0,35.6" fill="#959a9e"/><polygon points="75.0,31.7 50.0,46.2 50.0,50.0 75.0,35.6" fill="#6b6f72"/><polygon points="50.0,17.3 75.0,31.7 50.0,46.2 25.0,31.7" fill="#cfd6dc"/><polygon points="30.7,27.5 50.0,38.6 50.0,42.5 30.7,31.3" fill="#2180a5"/><polygon points="69.3,27.5 50.0,38.6 50.0,42.5 69.3,31.3" fill="#185d77"/><polygon points="50.0,16.3 69.3,27.5 50.0,38.6 30.7,27.5" fill="#2fb3e6"/></svg><div><h1>تحلیل مشتریان نورد سرد</h1><p>مدل ابعاد، مصرف نهایی و سفارش‌های هر مشتری</p></div></header>
+<main>
+<details class="card db" id="dbd"><summary id="dbs">بانک اطلاعات</summary>
+<p class="note" style="margin:8px 0">داده‌ها فقط داخل مرورگر همین دستگاه ذخیره می‌شوند؛ هیچ داده‌ای در خود برنامه نیست و به هیچ سرور یا گیت‌هابی ارسال نمی‌شود. هر کاربر مجاز باید فایل اکسل خودش را بارگذاری کند.</p>
+<div class="row"><button class="btn" id="xb" dir="ltr">Upload / Update Excel</button><button class="btn alt" id="dw" dir="ltr">Clear data on this device</button></div>
+<div id="cf"></div>
+<input type="file" id="xf" accept=".xlsx" hidden>
+<div id="mp"></div>
+<p class="note" style="margin:8px 0 0">برای هر فایل، محصول (نوع فروش) را انتخاب کنید تا بتوانید بر اساس محصول فیلتر کنید. بارگذاری اول هر محصول همهٔ ردیف‌ها را می‌گیرد. در به‌روزرسانی‌های بعدی همان محصول، ردیفی که مشتری، گرید، مصرف نهایی، ابعاد، رنگ، فیلم، شماره سفارش و تاریخ‌هایش از قبل هست تکراری حساب می‌شود (تناژ مقایسه نمی‌شود) و فقط ردیف‌های تازه اضافه می‌شوند.</p>
 </details>
-</div></div>
-</div>
-<div id="p3" style="display:none"><div class="it on"><div class="hd">راهنمای ثبت عرض مناسب و تعیین درجه در صورت مغایرت عرض</div><div class="bd">
-<div class="wy">تلرانس عرض: ‎+۳‎ و ‎−۰‎ میلی‌متر</div>
- <div class="wy" style="border-right:3px solid var(--ac);padding-right:8px;color:var(--tx);margin-bottom:6px"><b>توصیه:</b> بهتر است عرض تمام شیت‌های پک همگی یکسان باشد. اگر اختلاف عرض وجود داشت، از ۲ میلی‌متر بیشتر نباشد؛ اختلاف ۳ میلی‌متر یا بیشتر برای مشتری مناسب نیست.</div>
-<label class="wl" for="wgw">عرض سفارش (mm)</label><input class="wi" type="text" id="wgw" inputmode="numeric" autocomplete="off" placeholder="700">
-<div class="wsec">عرض‌های اندازه‌گیری‌شده در پک (mm)</div><div class="wrow"><div><label class="wl" for="wga"><i>↓</i>کمترین عرض</label><input class="wi" type="text" id="wga" inputmode="numeric" autocomplete="off" placeholder="699"></div><div><label class="wl" for="wgb"><i>↑</i>بیشترین عرض</label><input class="wi" type="text" id="wgb" inputmode="numeric" autocomplete="off" placeholder="701"></div></div>
-<div class="wy">اگر همه شیت‌ها هم‌عرض‌اند، هر دو کادر را یکسان وارد کنید.</div>
-<label class="wc"><input type="checkbox" id="wgm"><span>مشتری «متفرقه» و عرض ورودی و خروجی متفاوت است</span></label>
-<div class="wy" id="wgrange"></div><div class="rs" id="wgerr"></div></div></div>
-<div id="wgout"></div>
-<div class="nt">برای اطمینان از صحت اندازه‌گیری، اندازه‌گیری بدون استفاده از قلاب متر انجام شود یعنی مقدار خوانده‌شده یک بار هم از سر ده سانتی‌متری متر کنترل شود.</div></div>
-<div id="p2" style="display:none"><div class="it on"><div class="hd">محاسبه ناگونیایی از روی اختلاف قطرها</div><div class="bd">
-<div class="fl"><span>طول ورق l (mm)</span><input type="number" step="any" inputmode="decimal" id="ngl" value="1010" oninput="ng('')"></div>
-<div class="fl"><span>عرض ورق b (mm)</span><input type="number" step="any" inputmode="decimal" id="ngb" value="650" oninput="ng('')"></div>
-<div class="fl"><span>ناگونیایی a/b</span><input type="number" step="any" inputmode="decimal" id="ngr" value="0.002" oninput="ng('r')"></div>
-<div class="fl"><span>اختلاف قطرها d1−d2 (mm) <span style="color:var(--no)">(مقدار ناگونیایی مجاز)</span></span><input type="number" step="any" inputmode="decimal" id="ngd" oninput="ng('d')"></div>
-<div id="ngo"></div></div></div>
-<div class="nt">طول و عرض را وارد کنید و سپس یکی از دو مقدار «ناگونیایی a/b» یا «اختلاف قطرها» را وارد کنید؛ دیگری خودکار محاسبه می‌شود. فرمول: a = b×(a/b)، d1 = √(l²+b²)، d2 = √((l−a)²+b²). برای محاسبه معکوس: a = l − √((d1−اختلاف)²−b²). با تغییر l یا b، اختلاف قطرها بر اساس مقدار a/b محاسبه می‌شود.</div></div>
-<button class="rb" onclick="rst()">پاک‌کردن همه</button>
-<div class="nt">برای هر عیبی که روی شیت وجود دارد، تیک «وجود دارد» را بزنید و مقادیر را وارد کنید. ارزیابی بر اساس جدول کیفیت سطحی OASPR-001 است. در کیفیت A هیچ عیب قابل‌رؤیتی مجاز نیست و فقط عیبی که با تغییر زاویه دید دیده شود (و لمس‌شدنی یا ناخن‌گیر نباشد) پذیرفته می‌شود. حد مجاز معیوب در کل کلاف: A برابر ۳٪، B برابر ۴٪ و C برابر ۵٪ طول کلاف. عیوبی که در فهرست آن کیفیت نیامده‌اند غیرقابل قبول در نظر گرفته می‌شوند. موارد B بسته به نیاز مشتری با هماهنگی فروش قابل تغییر است. عیوب شکلی (موج کناری/مرکزی کد ۷۶۳، موج ریز لبه کد ۷۶۱ و قایقی) مستقل از کیفیت A، B و C ارزیابی می‌شوند.</div>
-</div>
+<div class="card">
+<label for="fpr">محصول (نوع فروش)</label><select id="fpr"></select>
+<label for="fc">مشتری</label><select id="fc"></select>
+<label for="fg">گرید</label><select id="fg"></select>
+<label for="fe">مصرف نهایی (End Use)</label><select id="fe"></select>
+<div id="wco" hidden><label for="fco">رنگ</label><select id="fco"></select></div>
+<div id="wfl" hidden><label for="ffl">فیلم</label><select id="ffl"></select></div>
+<button class="reset" id="rs">پاک کردن فیلترها</button></div>
+<div class="big"><div><b id="nd">0</b><span>مدل ابعاد</span></div><div><b id="ne">0</b><span>مصرف نهایی</span></div></div>
+<div class="kp"><div><b id="nc">0</b><span>تعداد مشتری</span></div><div><b id="nr">0</b><span>تعداد سفارش</span></div><div><b id="ns">0</b><span>تناژ ثبت سفارش (تن)</span></div><div id="qd" hidden><b id="nq">0</b><span>تناژ تحویل (تن)</span></div></div>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">ابعاد</button><button role="tab" id="t2" aria-selected="false">مصرف نهایی</button><button role="tab" id="t3" aria-selected="false">سفارش‌ها</button></div>
+<div class="wrap" id="out"></div>
+<p class="note">برای مرتب‌سازی روی عنوان هر ستون بزنید؛ بار دوم ترتیب را برعکس می‌کند. در ستون گرید، عبارت «SPTE» و «JIS G 3303» حذف شده است. مدل ابعاد = ترکیب یکتای ضخامت × عرض × طول. اگر طول خالی باشد با «—» نشان داده می‌شود. «تعداد سفارش» بر اساس شماره سفارش شمرده می‌شود و اگر شماره سفارش وصل نشده باشد، هر ردیف یک سفارش است.</p>
+<p class="note" id="off"></p>
+</main>
 <script>
-var V=['vis','نحوه دیده‌شدن','s',[['1','مستقیم و به راحتی قابل رؤیت'],['0','فقط با تغییر زاویه دید']],'1'];
-function sv(id,l,o,d){return[id,l,'s',o,d]}
-var D=[
-{n:'پونتوره',f:[['n','تعداد در شیت','n'],['t','قابل لمس است','c']],r:function(g,v){
- if(g==1){if(v.t)return'قابل لمس است';var m=v.vis=='0'?6:4;if(v.n>m)return'بیش از '+m+' مورد در شیت';}
- if(g==2){if(v.t)return'قابل لمس است';if(v.n>5)return'بیش از ۵ مورد در شیت'}}},
-{n:'اسکاتر (کناره)',f:[['d','فاصله از کناره (mm)','n']],r:function(g,v){if(g&&v.d>2)return'بیش از ۲ میلی‌متر از کناره'}},
-{n:'سایش',f:[['L','سایش طولی است','c']],r:function(g,v){
- if(g==1&&v.vis=='1')return'به راحتی قابل رؤیت است';
- if(g==2&&!v.L)return'فقط سایش طولی در C ذکر شده است'}},
-{n:'رگه چوبی',f:[sv('sev','شدت',[['1','بسیار خفیف'],['2','سبک'],['3','متوسط'],['4','شدید']],'1')],r:function(g,v){
- if(g==1&&(v.sev>1||v.vis=='1'))return'فقط بسیار خفیف و با تغییر زاویه دید مجاز است';
- if(g==2&&v.sev>3)return'فقط در حد سبک و متوسط مجاز است'}},
-{n:'لکه آب',f:[['p','پراکنده است','c',1],sv('sev','شدت',[['1','بسیار خفیف'],['2','بیش از خفیف']],'1')],r:function(g,v){
- if(g&&!v.p)return'پراکنده نیست';if(g==1&&v.sev>1)return'بیش از بسیار خفیف است'}},
-{n:'خراش',f:[['t','ناخن‌گیر است','c']],r:function(g,v){
- if(g&&v.t)return'ناخن‌گیر است';if(g==1&&v.vis=='1')return'در B فقط بسیار خفیف و با تغییر زاویه دید مجاز است'}},
-{n:'حفره',f:[['n','تعداد در شیت','n'],['f','بسیار ریز است','c']],r:function(g,v){
- if(g==2)return'در C مجاز ذکر نشده';if(g==1){if(!v.f)return'بسیار ریز نیست';if(v.n>4)return'بیش از ۴ عدد در شیت'}}},
-{n:'سوختگی',f:[['n','تعداد در شیت','n'],['t','ناخن‌گیر / قابل لمس است','c'],['vl','بسیار خفیف است','c'],['ir','به آهن رسیده است','c']],r:function(g,v){
- if(g==1){if(!v.vl)return'بسیار خفیف نیست';if(v.t)return'ناخن‌گیر است';if(v.n>3)return'بیش از ۳ عدد در شیت'}
- if(g==2){if(v.ir)return'به آهن رسیده است';if(v.n>4)return'بیش از ۴ عدد در شیت'}}},
-{n:'کثیفی قطره‌ای',f:[['n','تعداد در شیت','n'],['d','حداکثر قطر (mm)','n']],r:function(g,v){
- if(g==1){if(v.d>2)return'قطر بیش از ۲ میلی‌متر';if(v.n>3)return'بیش از ۳ عدد در شیت'}
- if(g==2){if(v.d>4)return'قطر بیش از ۴ میلی‌متر';if(v.n>4)return'بیش از ۴ عدد در شیت'}}},
-{n:'زبری لبه / باوه کناری / خط برش',f:[['t','ناخن‌گیر است','c'],['sc','موجب خراش ورق بعدی می‌شود','c']],r:function(g,v){
- if(g&&v.t)return'ناخن‌گیر است';if(g==2&&v.sc)return'موجب خراش ورق بعدی می‌شود'}},
-{n:'غبار سیاه قلع',f:[['sh','با کشیدن دست سطح براق می‌شود','c'],['mt','سطح ورق مات است','c']],r:function(g,v){
- if(g==1&&v.sh)return'مقدار آن بیش از بسیار خفیف است';if(g==2&&v.mt)return'سطح ورق مات است'}},
-{n:'اثر قیچی و پایلر خطوط برش',f:[['t','با دست لمس می‌شود','c'],['sv','شدید است','c']],r:function(g,v){
- if(g==2&&v.sv)return'شدید است؛ در C فقط در حد غیر شدید مجاز است';if(g==1&&v.t)return'با دست لمس می‌شود'}},
-{n:'خط افتادگی / رینگر رول / خط فشار',f:[['nc','تفاوت با زمینه کاملاً محسوس است','c'],['t','با دست لمس می‌شود','c'],['vl','بسیار خفیف است','c'],['sp','مصرف حلب / ظروف / ورق 0.26 mm','c']],r:function(g,v){
- if(g&&v.sp)return'برای حلب/ظروف/ورق 0.26 mm مستثنی است';if(g==1&&v.nc)return'تفاوت با زمینه کاملاً محسوس است';if(g==2){if(v.t)return'با دست لمس می‌شود';if(!v.vl)return'بسیار خفیف نیست'}}},
-{n:'قایقی (طولی / عرضی / S شکل)',ind:1,f:[['d','مقدار قایقی (mm)','n'],['sh','قایقی S شکل (عدم تقارن در دو گوشه)','c']],r:function(g,v){
- if(v.sh&&v.d>10)return'قایقی S شکل بیش از ۱۰ میلی‌متر';if(!v.sh&&v.d>20)return'بیش از ۲۰ میلی‌متر'}},
-{n:'موج کناری / مرکزی (کد ۷۶۳)',ind:1,f:[['h','ارتفاع موج (mm)','n'],['n','تعداد در شیت','n'],sv('u','مصرف',[['1','سر و کف'],['2','چاپ و لاک']],'1')],r:function(g,v){
- var m=v.u=='2'?3:5;if(v.h>m)return'ارتفاع بیش از '+m+' میلی‌متر';if(v.n>3)return'بیش از ۳ عدد در شیت'}},
-{n:'موج ریز لبه (کد ۷۶۱)',ind:1,f:[['h','ارتفاع موج (mm)','n'],['n','تعداد در شیت','n']],r:function(g,v){
- if(v.h>1)return'ارتفاع بیش از ۱ میلی‌متر';if(v.n>6)return'بیش از ۶ عدد در شیت'}},
-{n:'غبار پسیو',f:[['l','خفیف است','c'],['vo','برای مصرف روغن نباتی است','c']],r:function(g,v){
- if(g==1)return'در B مجاز ذکر نشده';if(g==2){if(!v.l)return'خفیف نیست';if(v.vo)return'برای مصرف روغن نباتی مجاز نیست'}}}
-];
-var cur=0,GN=['A','B','C'];
-function ev(i,g){var v=val(i),x=D[i];
- if(x.ind)return x.r(g,v)||null;
- if(g==0){if(v.vis=='1')return'مستقیم قابل رؤیت است؛ در A فقط با تغییر زاویه دید مجاز است';
-  if(v.t)return'قابل لمس / ناخن‌گیر است';if(i==13&&v.d>=20)return'قابل قبول نیست';return null}
- return x.r(g,v)||null}
-function val(i){var v={},c=document.getElementById('d'+i);
- c.querySelectorAll('[data-k]').forEach(function(e){var k=e.dataset.k;v[k]=e.type=='checkbox'?e.checked:(e.type=='number'?(parseFloat(e.value)||0):e.value)});return v}
-function build(){var h='';
- D.forEach(function(x,i){
-  var fs=(x.ind?[]:[V]).concat(x.f);
-  h+='<div class="it" id="d'+i+'"><div class="hd"><label><input type="checkbox" data-on="1" onchange="upd()">'+x.n+'</label><span class="t" id="t'+i+'"></span></div><div class="bd">';
-  fs.forEach(function(f){var id=f[0],t=f[2];
-   h+='<div class="fl"><span>'+f[1]+'</span>';
-   if(t=='n')h+='<input type="number" inputmode="decimal" min="0" data-k="'+id+'" oninput="upd()">';
-   else if(t=='c')h+='<input type="checkbox" data-k="'+id+'"'+(f[3]?' checked':'')+' onchange="upd()">';
-   else{h+='<select data-k="'+id+'" onchange="upd()">';f[3].forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]==f[4]?' selected':'')+'>'+o[1]+'</option>'});h+='</select>'}
-   h+='</div>'});
-  h+='<div class="rs" id="r'+i+'"></div></div></div>'});
- document.getElementById('ls').innerHTML=h;D.forEach(function(x,i){if(x.ind)document.getElementById('ls2').appendChild(document.getElementById('d'+i))});
- var b='';GN.forEach(function(k,j){b+='<button id="b'+j+'" onclick="cur='+j+';upd()"><b>'+k+'</b><small id="s'+j+'"></small></button>'});
- document.getElementById('gr').innerHTML=b;upd()}
-function upd(){
- var pass=[true,true,true],cnt=0,rows=[],c2=0,ok2=true;
- D.forEach(function(x,i){var el=document.getElementById('d'+i),on=el.querySelector('[data-on]').checked;
-  el.classList.toggle('on',on);var t=document.getElementById('t'+i),r=document.getElementById('r'+i);
-  el.classList.remove('ok','no');t.textContent='';r.textContent='';
-  if(!on)return;if(x.ind){c2++;if(ev(i,0))ok2=false}else{cnt++;for(var g=0;g<3;g++)if(ev(i,g))pass[g]=false}
-  var m=ev(i,cur);el.classList.add(m?'no':'ok');t.textContent=m?'غیرقابل قبول':'قابل قبول';
-  r.textContent=m?m:'در حدود مجاز کیفیت '+GN[cur];r.className='rs'+(m?'':' g2')});
- document.getElementById('bs2').textContent=!c2?'هنوز موج یا قایقی وارد نشده است. این موارد مستقل از کیفیت A، B و C ارزیابی می‌شوند.':(ok2?'همهٔ موارد واردشده در حدود مجاز است.':'حداقل یک مورد خارج از حدود مجاز است.');for(var g=0;g<3;g++){var b=document.getElementById('b'+g);b.className=(g==cur?'on ':'')+(cnt?(pass[g]?'p':'f'):'');
-  document.getElementById('s'+g).textContent=cnt?(pass[g]?'قابل قبول':'غیرقابل قبول'):'—'}
- var best=pass.indexOf(true);
- document.getElementById('bs').textContent=!cnt?'هنوز عیبی وارد نشده است.':(best<0?'با عیوب واردشده، شیت در هیچ‌یک از کیفیت‌های A، B و C قابل قبول نیست؛ طبق تبصرهٔ C، محصول انتخاب دوم شده و از سفارش جدا می‌شود.':'بهترین کیفیت قابل قبول با عیوب واردشده: '+GN[best])}
-function tab(k){for(var j=0;j<5;j++){document.getElementById('p'+j).style.display=j==k?'':'none';document.getElementById('tb'+j).className=j==k?'on':''}var n=document.querySelector('.rb+.nt');if(n)n.style.display=k>=3?'none':''}
-function ng(s){var q=function(i){return document.getElementById(i)},l=parseFloat(q('ngl').value),b=parseFloat(q('ngb').value),r=parseFloat(q('ngr').value),df=parseFloat(q('ngd').value),d1=Math.sqrt(l*l+b*b),a;
- if(s=='d'){var t=d1-df;a=l-Math.sqrt(t*t-b*b);r=a/b;if(isFinite(r))q('ngr').value=+r.toFixed(6)}
- else{a=b*r;df=d1-Math.sqrt((l-a)*(l-a)+b*b);q('ngd').value=isFinite(df)?+df.toFixed(4):''}
- var d2=d1-df,ang=Math.atan(r)*180/Math.PI,f=function(x,n){return isFinite(x)?x.toFixed(n):'—'},row=function(k,v){return '<div class="fl"><span>'+k+'</span><b dir="ltr">'+v+'</b></div>'};
- q('ngo').innerHTML=row('انحراف a (mm)',f(a,3))+row('زاویه انحراف (°)',f(ang,4))+row('قطر d1 (mm)',f(d1,3))+row('قطر d2 (mm)',f(d2,3))+row('اختلاف d1−d2 (mm) <span style="color:var(--no)">(مقدار ناگونیایی مجاز)</span>',f(df,3))+row('ناگونیایی a/b',f(r,6))}
-function rst(){D.forEach(function(x,i){var el=document.getElementById('d'+i);el.querySelectorAll('input[type=number]').forEach(function(e){e.value=''});el.querySelector('[data-on]').checked=false});upd()}
-var WP='۰۱۲۳۴۵۶۷۸۹',WA='٠١٢٣٤٥٦٧٨٩';
-function wfa(n){return String(n).replace(/\d/g,function(d){return WP[d]})}
-function wnum(id){var el=document.getElementById(id);var s=el.value.replace(/[۰-۹]/g,function(c){return WP.indexOf(c)}).replace(/[٠-٩]/g,function(c){return WA.indexOf(c)}).replace(/[^\d.]/g,'');if(el.value!==s&&/[۰-۹٠-٩]/.test(el.value)){el.value=s}return s===''?NaN:parseFloat(s)}
-function wli(k,v){return '<li><span>'+k+'</span><b>'+v+'</b></li>'}
-function wcol(id,v,W){var el=document.getElementById(id);el.classList.remove('vok','vbad');if(!isNaN(v)&&!isNaN(W))el.classList.add(v>=W&&v<=W+3?'vok':'vbad')}
-function wcalc(){var W=wnum('wgw'),a=wnum('wga'),b=wnum('wgb'),m=document.getElementById('wgm').checked,out=document.getElementById('wgout'),err=document.getElementById('wgerr'),rg=document.getElementById('wgrange');
- wcol('wga',a,W);wcol('wgb',b,W);err.textContent='';out.innerHTML='';rg.textContent=isNaN(W)?'':'محدوده مجاز: '+wfa(W)+' تا '+wfa(W+3)+' میلی‌متر';
- if(isNaN(W)||isNaN(a)||isNaN(b))return;
- if(a>b){err.textContent='کمترین عرض نباید از بیشترین عرض بزرگ‌تر باشد.';return}
- var lo=W,hi=W+3,d=b-a,cls,title,rows='',why='',inA=a>=lo&&a<=hi,inB=b>=lo&&b<=hi;
- if(inA&&inB&&d<3){cls='ok';title='قابل قبول یا قابل قبول با عیب';
-  rows=wli('مغایرت عرض','بدون تیک')+wli('عرض سفارش','بدون تغییر ('+wfa(W)+')')+wli('انتخاب نتیجه','طبق عیب‌های دیگر پک');
-  why='عرض‌ها در محدوده مجازند و اختلاف کمتر از ۳ است. بسته به وجود عیب دیگر، «قابل قبول» یا «قابل قبول با عیب» را انتخاب کنید.'
- }else if(d>=3||(a<lo&&b>hi)){cls='w2';title='غیرقابل قبول، درجه ۲';rows=wli('عرض سفارش',wfa(a)+' (کمترین مقدار اندازه‌گیری‌شده)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۲')+wli('کد عیب','نوسان عرض درجه دو');
-  why=(a<lo&&b>hi)?'پک هم کمتر و هم بیشتر از تلرانس دارد.':'اختلاف عرض در پک '+wfa(d)+' میلی‌متر است (۳ یا بیشتر).'
- }else{
-  if(m){cls='sus';title='تعلیق با کد ۷۰۳';
-   rows=wli('عرض سفارش',wfa(a)+' (عرض کمتر)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','تعلیق')+wli('کد','۷۰۳ (اشتباه برنامه‌ریزی)');
-   why='مشتری متفرقه با عرض ورودی و خروجی متفاوت؛ عرض کمتر وارد و محصول تعلیق می‌شود.'
-  }else{cls='w1';title='غیرقابل قبول، درجه ۱';
-   rows=wli('عرض سفارش',wfa(a)+' (عرض کمتر)')+wli('مغایرت عرض','تیک بزنید')+wli('نتیجه نهایی','غیرقابل قبول')+wli('درجه','۱')+wli('کد عیب','کد مربوطه، انتخاب اول');
-   why=(inA||inB)?'یک عرض مجاز و دیگری غیرمجاز با اختلاف کمتر از ۳.':'عرض خارج از محدوده مجاز و اختلاف کمتر از ۳.'}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const NF=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const cmp=(x,y)=>x<y?-1:x>y?1:0;
+const EU={735:['EDIBLE OIL POT BODY 17 KG','بدنه روغن نباتی'],738:['EDIBLE OIL POT TOP-BOTTOM 17 KG','سرکف روغن نباتی'],740:['EDIBLE OIL POT BODY 0.9 KG','بدنه روغن نباتی ۹۰۰ گرم'],741:['MOTOR OIL POT BODY 1 LITR','بدنه روغن موتور ۱ ل'],744:['MOTOR OIL POT TOP-BOTTOM 1 LITR','سر و کف روغن موتور ۱ ل'],747:['MOTOR OIL POT BODY 4 LITR','بدنه روغن موتور ۴ ل'],750:['MOTOR OIL POT TOP-BOTTOM 4 LITR','سر و کف روغن موتور ۴ ل'],765:['DEEP DRAWN CAN BODY','بدنه قوطی کشتی'],771:['EDIBLE OIL POT TOP-BOTTOM 0.9 KG','سر و ته روغن نباتی ۰.۹'],774:['EDIBLE OIL POT BODY 4.5 KG','بدنه روغن نباتی ۴.۵'],777:['EDIBLE OIL POT TOP-BOTTOM 4.5 KG','سر و ته روغن نباتی ۴.۵'],780:['EDIBLE OIL POT BODY 2.7 KG','بدنه روغن نباتی ۲.۷'],783:['EDIBLE OIL POT TOP-BOTTOM 2.7 KG','سر و ته روغن نباتی ۲.۷'],786:['PAINT POT BODY 17 KG','بدنه رنگ ۱۷ کیلو'],789:['PAINT POT TOP-BOTTOM 17 KG','سر و کف رنگ ۱۷ کیلو'],792:['PAINT POT BODY 4 LITR','بدنه رنگ ۴ لیتر'],795:['PAINT POT TOP-BOTTOM 4 LITR','سر و کف رنگ ۴ لیتر'],798:['PAINT POT BODY 1 LITR','بدنه رنگ ۱ لیتر'],804:['CAN BODY 1 KG','بدنه غذایی ۱ کیلو'],807:['CAN TOP-BOT 1 KG','سر و ته غذایی ۱ کیلو'],810:['CAN BODY 0.5 KG','بدنه غذایی ۰.۵ کیلو'],811:['CAN BODY 4.5 KG','بدنه غذایی ۴.۵ کیلو'],813:['CAN TOP-BOT 0.5 KG','سر و ته غذایی ۰.۵ کیلو'],814:['CAN TOP-BOT 4.5 KG','سر و ته غذایی ۴.۵ کیلو'],816:['CHEESE POT BODY 17 KG','بدنه جلب ۱۷ پنیر'],819:['CHEESE POT TOP-BOTTOM 17 KG','سر و کف ۱۷ کیلو پنیر'],822:['CLOSURE','درب شیشه'],825:['AEROSOL BODY','بدنه قوطی اسپری'],828:['AEROSOL TOP-BOTTOM','سر و کف قوطی اسپری'],830:['EASY OPEN END','در آسان بازشو'],835:['CROWN CAPS','نشتک نوشابه']};
+const en=e=>(EU[e]||[String(e),''])[0],fa=e=>(EU[e]||['',''])[1];
+const ebl=e=>EU[e]?e+' \u2014 '+en(e)+' \u2014 '+fa(e):String(e);
+const ebc=e=>'<span dir="ltr" class="en">'+(EU[e]?e+' \u00b7 '+esc(en(e)):esc(e))+'</span>'+(fa(e)?'<span class="fa">'+esc(fa(e))+'</span>':'');
+const sg=i=>String(DATA.g[i]).replace(/^SPTE\s+/,'').replace(/\s+JIS G 3303$/,'');
+
+/* ---------- local storage (IndexedDB, falls back to localStorage) ---------- */
+const DBN='nv_customers',KVS='kv';
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open(DBN,1);q.onupgradeneeded=()=>q.result.createObjectStore(KVS);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function kvGet(k){
+ try{const d=await idb();return await new Promise((res,rej)=>{const r=d.transaction(KVS).objectStore(KVS).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+ catch(e){try{return JSON.parse(localStorage.getItem(DBN+k))}catch(_){return undefined}}}
+async function kvSet(k,v){
+ try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction(KVS,'readwrite');t.objectStore(KVS).put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}
+ catch(e){try{localStorage.setItem(DBN+k,JSON.stringify(v));return true}catch(_){return false}}}
+
+/* ---------- dates ---------- */
+function g2j(gy,gm,gd){
+ const g=[0,31,59,90,120,151,181,212,243,273,304,334];
+ let jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;
+ const gy2=gm>2?gy+1:gy;
+ let days=365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)-80+gd+g[gm-1];
+ jy+=33*Math.floor(days/12053);days%=12053;
+ jy+=4*Math.floor(days/1461);days%=1461;
+ if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}
+ const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);
+ return[jy,jm,1+(days<186?days%31:(days-186)%30)]}
+const p2=n=>String(n).padStart(2,'0');
+const PD=s=>String(s).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x06f0).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660);
+const num=v=>{if(v==null||v==='')return NaN;if(typeof v==='number')return v;return parseFloat(PD(v).replace(/[,\u066c\s]/g,''))};
+function fmtDate(v){
+ if(v==null||v==='')return null;
+ if(typeof v==='number'){
+  if(v>=13000101&&v<=15001231){const s=String(Math.round(v));return s.slice(0,4)+'/'+s.slice(4,6)+'/'+s.slice(6,8)}
+  if(v>=17000101&&v<=22001231){const s=String(Math.round(v)),j=g2j(+s.slice(0,4),+s.slice(4,6),+s.slice(6,8));return j[0]+'/'+p2(j[1])+'/'+p2(j[2])}
+  if(v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5),j=g2j(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());return j[0]+'/'+p2(j[1])+'/'+p2(j[2])}
+  return String(v)}
+ const s=PD(v).trim(),m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec(s);
+ if(m){let y=+m[1],mo=+m[2],d=+m[3];if(y>1700)[y,mo,d]=g2j(y,mo,d);return y+'/'+p2(mo)+'/'+p2(d)}
+ if(/^\d{8}$/.test(s))return fmtDate(+s);
+ return s}
+
+/* ---------- Excel reading (no external library) ---------- */
+const unx=s=>s.replace(/&(#x?[0-9a-fA-F]+|amp|lt|gt|quot|apos);/g,(m,x)=>x[0]=='#'?String.fromCodePoint(x[1]=='x'?parseInt(x.slice(2),16):+x.slice(1)):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[x]);
+const colN=s=>[...s].reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1;
+async function zipRead(buf){
+ const u8=new Uint8Array(buf),dv=new DataView(buf);
+ let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('این فایل، اکسل با پسوند xlsx نیست. اگر فایل xls قدیمی است، آن را با Save As به xlsx تبدیل کنید.');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const F={};
+ for(let i=0;i<n&&dv.getUint32(p,true)===0x02014b50;i++){
+  const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+  F[new TextDecoder().decode(u8.subarray(p+46,p+46+nl))]={m,cs,off};p+=46+nl+el+cl}
+ return{names:Object.keys(F),get:async name=>{const f=F[name];if(!f)return null;
+  const s=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true),d=u8.subarray(s,s+f.cs);
+  if(f.m===0)return new TextDecoder().decode(d);
+  if(typeof DecompressionStream==='undefined')throw new Error('مرورگر شما خواندن اکسل را پشتیبانی نمی‌کند؛ مرورگر را به‌روز کنید.');
+  return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}}}
+const tx=x=>[...x.replace(/<rPh\b[\s\S]*?<\/rPh>/g,'').matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(m=>m[1]).join('');
+function sheetRows(xml,SS){
+ const rows=[];
+ for(const rm of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+  const cells=[];
+  for(const cm of rm[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+   const at=cm[1],body=cm[2]||'',ref=/\br="([A-Z]+)\d+"/.exec(at);if(!ref)continue;
+   const t=(/\bt="(\w+)"/.exec(at)||[])[1];let v=null;
+   if(t==='inlineStr')v=unx(tx(body));
+   else{const m=/<v>([\s\S]*?)<\/v>/.exec(body);if(m)v=t==='s'?SS[+m[1]]:(t==='str'||t==='e')?unx(m[1]):parseFloat(m[1])}
+   cells[colN(ref[1])]=v}
+  rows.push(cells)}
+ return rows}
+
+async function parseXlsx(buf){
+ const z=await zipRead(buf);
+ const ssx=await z.get('xl/sharedStrings.xml');
+ const SS=ssx?[...ssx.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m=>unx(tx(m[1]))):[];
+ const sheets=z.names.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/g).pop())-parseInt(b.match(/\d+/g).pop()));
+ if(!sheets.length)throw new Error('هیچ برگه‌ای در فایل پیدا نشد.');
+ for(const s of sheets){
+  const rows=sheetRows(await z.get(s),SS);
+  let hi=-1,best=0;
+  for(let i=0;i<Math.min(rows.length,6);i++){const n=(rows[i]||[]).filter(v=>typeof v==='string'&&v.trim()).length;if(n>best){best=n;hi=i}}
+  if(hi<0||best<3)continue;
+  const H=Array.from(rows[hi]||[],v=>v==null?'':String(v).trim());
+  const data=rows.slice(hi+1).filter(r=>r&&r.some(v=>v!=null&&v!==''));
+  if(data.length)return{headers:H,rows:data}}
+ throw new Error('جدول داده‌ای با ردیف عنوان در فایل پیدا نشد.')}
+
+/* ---------- fields & mapping ---------- */
+const NH=s=>String(s==null?'':s).replace(/\u064a/g,'\u06cc').replace(/\u0643/g,'\u06a9').replace(/\s+/g,' ').trim().toLowerCase();
+const FIELDS=[
+['c','مشتری',1,['مشتری','نام مشتری','customer','customer name']],
+['g','گرید',1,['گرید','grade']],
+['e','مصرف نهایی (End Use)',1,['end use','enduse','مصرف نهایی','اندیوز']],
+['t','ضخامت',1,['ضخامت','thickness']],
+['w','عرض',1,['عرض','width']],
+['l','طول',0,['طول','length']],
+['o','تناژ ثبت سفارش',0,['ordered','تناژ ثبت سفارش','تناژ سفارش','تناژ ثبت','order qty','order tonnage']],
+['n','شماره سفارش',0,['شماره سفارش','order no','order number','orderno','order_no','ord no','ord.no']],
+['rd','تاریخ ثبت سفارش',0,['تاریخ ثبت سفارش','تاریخ ثبت','order date','orderdate','orderdatefarsi','registerdatefarsi','registrationdatefarsi']],
+['dd','تاریخ تحویل',0,['تاریخ تحویل','deliverydatefarsi','delivery date','deliverydate']],
+['dq','تناژ تحویل',0,['تناژ تحویل','delivered','delivered qty','delivery qty','delivery tonnage','shipped']],
+['co','رنگ (رنگی / گالوانیزه)',0,['رنگ','color','colour']],
+['fl','فیلم (رنگی / گالوانیزه)',0,['فیلم','film']]];
+const PRODS=['فروش اسیدشویی','فروش خام','فروش گالوانیزه و رنگی','فروش محصولات سرد','فروش محصولات قلع اندود'];
+const pr0=r=>r[13]==null?null:r[13];
+let SAVED={map:null,unit:'kg',prod:''},TS=null,RAW=[],IMP=null;
+/* row layout: 0 customer,1 grade,2 end-use code,3 thickness,4 width,5 length,6 ordered(t),7 order no,8 order date,9 delivery date,10 delivered(t),11 color,12 film */
+function guess(H){
+ const nh=H.map(NH),m={};
+ for(const[k,,,al]of FIELDS){let i=-1;const sv=SAVED.map&&SAVED.map[k];
+  if(sv)i=H.indexOf(sv);
+  if(i<0)i=nh.findIndex(h=>h&&al.includes(h));
+  m[k]=i}
+ return m}
+function convert(P,map,unit,prod){
+ const out=[];let skipped=0;const k=unit==='t'?1:0.001;
+ const at=(x,key)=>map[key]>=0?x[map[key]]:null;
+ for(const x of P.rows){
+  const c=at(x,'c'),cs=c==null?'':String(c).trim();if(!cs)continue;
+  const g=String(at(x,'g')==null?'':at(x,'g')).trim(),e=num(at(x,'e')),t=Math.round(num(at(x,'t'))*1000)/1000,w=num(at(x,'w'));
+  const lv=at(x,'l'),l=lv==null||lv===''?null:num(lv);
+  if(!g||!isFinite(e)||!isFinite(t)||!isFinite(w)||(l!==null&&!isFinite(l))){skipped++;continue}
+  const tn=key=>{const v=at(x,key);if(v==null||v==='')return null;const n=num(v);return isFinite(n)?Math.round(n*k*1000)/1000:null};
+  const st=key=>{const v=at(x,key);if(v==null||String(v).trim()==='')return null;return typeof v==='number'?String(v):String(v).trim()};
+  const o=tn('o');
+  out.push([cs,g,e,t,w,l,o==null?0:o,st('n'),fmtDate(at(x,'rd')),fmtDate(at(x,'dd')),tn('dq'),st('co'),st('fl'),prod||null])}
+ return{rows:out,skipped}}
+const KY=r=>[r[0],r[1],r[2],r[3],r[4],r[5]==null?'-':r[5],r[11]==null?'-':r[11],r[12]==null?'-':r[12],r[7]==null?'-':r[7],r[8]==null?'-':r[8],r[9]==null?'-':r[9],r[13]==null?'-':r[13]].join('|');
+const DK=r=>[r[3],r[4],r[5]==null?'-':r[5]].join('|');
+function diffRows(rows,prod){
+ const have=new Set(RAW.filter(r=>pr0(r)===(prod||null)).map(KY)),cs=new Set(RAW.map(r=>r[0])),gs=new Set(RAW.map(r=>r[1])),es=new Set(RAW.map(r=>r[2])),ds=new Set(RAW.map(DK));
+ const d={fresh:[],c:new Set(),g:new Set(),e:new Set(),d:new Set(),total:rows.length};
+ for(const r of rows){
+  if(have.size){const k=KY(r);if(have.has(k))continue;have.add(k)}
+  d.fresh.push(r);if(!cs.has(r[0]))d.c.add(r[0]);if(!gs.has(r[1]))d.g.add(r[1]);if(!es.has(r[2]))d.e.add(r[2]);
+  const dk=DK(r);if(!ds.has(dk))d.d.add(dk)}
+ return d}
+
+/* ---------- data model ---------- */
+function build(rows){
+ const c=[...new Set(rows.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'fa')),g=[...new Set(rows.map(x=>x[1]))].sort();
+ const ci=new Map(c.map((n,i)=>[n,i])),gi=new Map(g.map((n,i)=>[n,i])),has={};
+ for(const[k,i]of Object.entries({n:7,rd:8,dd:9,dq:10,co:11,fl:12,pr:13}))has[k]=rows.some(x=>x[i]!=null&&x[i]!=='');
+ has.none=rows.some(x=>x[13]==null);
+ return{c,g,has,co:[...new Set(rows.map(x=>x[11]).filter(v=>v!=null))].sort(),fl:[...new Set(rows.map(x=>x[12]).filter(v=>v!=null))].sort(),
+  r:rows.map(x=>{const y=x.slice();y[0]=ci.get(x[0]);y[1]=gi.get(x[1]);return y})}}
+let DATA=build([]);
+const stat=()=>{$('dbs').textContent=RAW.length?'بانک اطلاعات — '+NF(RAW.length)+' ردیف، '+DATA.c.length+' مشتری'+(TS?' — بارگذاری '+new Date(TS).toLocaleDateString('fa-IR'):''):'بانک اطلاعات — هنوز داده‌ای بارگذاری نشده'};
+function fill(id,items){$(id).innerHTML='<option value="">همه</option>'+items.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')}
+function fillSel(){
+ fill('fpr',PRODS.map(p=>[p,p]).concat(DATA.has.none?[['__none','بدون محصول']]:[]));
+ fill('fc',DATA.c.map((n,i)=>[i,n]));fill('fg',DATA.g.map((n,i)=>[i,n]));
+ fill('fe',[...new Set(DATA.r.map(r=>r[2]))].sort((a,b)=>a-b).map(e=>[e,ebl(e)]));
+ fill('fco',DATA.co.map(v=>[v,v]));fill('ffl',DATA.fl.map(v=>[v,v]));
+ $('wco').hidden=!DATA.co.length;$('wfl').hidden=!DATA.fl.length}
+function refresh(keep){
+ const cn=$('fc').value===''?null:DATA.c[+$('fc').value],gn=$('fg').value===''?null:DATA.g[+$('fg').value],ev=$('fe').value,cov=$('fco').value,flv=$('ffl').value,prv=$('fpr').value;
+ DATA=build(RAW);fillSel();
+ if(keep){
+  if(cn!=null){const i=DATA.c.indexOf(cn);$('fc').value=i>=0?String(i):''}
+  if(gn!=null){const i=DATA.g.indexOf(gn);$('fg').value=i>=0?String(i):''}
+  $('fe').value=ev;if($('fe').value!==ev)$('fe').value='';
+  $('fco').value=cov;if($('fco').value!==cov)$('fco').value='';
+  $('ffl').value=flv;if($('ffl').value!==flv)$('ffl').value='';
+  $('fpr').value=prv;if($('fpr').value!==prv)$('fpr').value=''}
+ $('dbd').open=!RAW.length;stat();render()}
+function sel(){
+ const c=$('fc').value,g=$('fg').value,e=$('fe').value,co=$('fco').value,fl=$('ffl').value,pr=$('fpr').value;
+ return DATA.r.filter(r=>(pr===''||(pr==='__none'?r[13]==null:r[13]===pr))&&(c===''||r[0]==c)&&(g===''||r[1]==g)&&(e===''||r[2]==e)&&(co===''||r[11]===co)&&(fl===''||r[12]===fl))}
+function agg(rows){
+ const dims=new Map(),eus=new Map(),cu=new Set(),od=new Set();let o=0,dq=0,i=0;
+ for(const r of rows){
+  const ok=r[7]!=null?'n'+r[7]:'r'+(i++);cu.add(r[0]);od.add(ok);o+=r[6]||0;dq+=r[10]||0;
+  const k=r[3]+'|'+r[4]+'|'+(r[5]==null?'-':r[5]);
+  let d=dims.get(k);if(!d){d={t:r[3],w:r[4],l:r[5],e:new Set(),g:new Set(),co:new Set(),fl:new Set(),pr:new Set(),cu:new Set(),od:new Set(),o:0,dq:0};dims.set(k,d)}
+  d.e.add(r[2]);d.g.add(r[1]);if(r[11]!=null)d.co.add(r[11]);if(r[12]!=null)d.fl.add(r[12]);if(r[13]!=null)d.pr.add(r[13]);d.cu.add(r[0]);d.od.add(ok);d.o+=r[6]||0;d.dq+=r[10]||0;
+  let u=eus.get(r[2]);if(!u){u={e:r[2],cu:new Set(),dm:new Set(),od:new Set(),o:0,dq:0};eus.set(r[2],u)}
+  u.cu.add(r[0]);u.dm.add(k);u.od.add(ok);u.o+=r[6]||0;u.dq+=r[10]||0}
+ return{dims,eus,cu,od,o,dq}}
+
+/* ---------- tables ---------- */
+let tab='dims',ordLimit=300;
+const S={dims:{k:'t',d:1},eu:{k:'e',d:1},ord:{k:'dd',d:-1}};
+const col=(k,l,v,h,c)=>({k,l,v,h:h||v,c});
+function table(name,cols,items,tie){
+ const s=S[name];let cc=cols.find(c=>c.k===s.k);if(!cc){cc=cols[0];s.k=cc.k}
+ const sorted=items.slice().sort((a,b)=>s.d*cmp(cc.v(a),cc.v(b))||tie(a,b));
+ return{sorted,head:'<tr>'+cols.map(c=>'<th class="sort" data-k="'+c.k+'">'+c.l+(c.k===s.k?(s.d>0?' \u25b2':' \u25bc'):'')+'</th>').join('')+'</tr>'}}
+const body=(cols,items)=>items.map(x=>'<tr>'+cols.map(c=>'<td'+(c.c?' class="'+c.c+'"':'')+'>'+c.h(x)+'</td>').join('')+'</tr>').join('');
+function render(){
+ const rows=sel(),A=agg(rows),H=DATA.has;
+ $('nd').textContent=A.dims.size;$('ne').textContent=A.eus.size;$('nc').textContent=A.cu.size;$('nr').textContent=A.od.size;
+ $('ns').textContent=NF(A.o);$('qd').hidden=!H.dq;$('nq').textContent=NF(A.dq);
+ let h='';
+ if(!DATA.r.length)h='<div class="empty">هنوز داده‌ای بارگذاری نشده است. از بخش «بانک اطلاعات» فایل اکسل سفارش‌ها را بارگذاری کنید.</div>';
+ else if(!rows.length)h='<div class="empty">ردیفی با این انتخاب پیدا نشد. یکی از فیلترها را روی «همه» بگذارید.</div>';
+ else if(tab==='dims'){
+  const cols=[col('t','ضخامت',d=>d.t),col('w','عرض',d=>d.w),col('l','طول',d=>d.l==null?-1:d.l,d=>d.l==null?'\u2014':d.l),
+   col('e','مصرف نهایی',d=>[...d.e].map(en).sort()[0],d=>[...d.e].map(e=>[en(e),e]).sort((x,y)=>cmp(x[0],y[0])).map(x=>ebc(x[1])).join(''),'eu'),
+   col('g','گرید',d=>[...d.g].map(sg).sort()[0],d=>esc([...d.g].map(sg).sort().join('\u060c '))),
+   ...(H.pr?[col('pr','محصول',d=>[...d.pr].sort()[0]||'',d=>esc([...d.pr].sort().join('\u060c ')||'\u2014'))]:[]),
+   ...(H.co?[col('co','رنگ',d=>[...d.co].sort()[0]||'',d=>esc([...d.co].sort().join('\u060c ')||'\u2014'))]:[]),
+   ...(H.fl?[col('fl','فیلم',d=>[...d.fl].sort()[0]||'',d=>esc([...d.fl].sort().join('\u060c ')||'\u2014'))]:[]),
+   col('cu','مشتری',d=>d.cu.size),col('od','سفارش',d=>d.od.size),col('o','تناژ ثبت',d=>d.o,d=>NF(d.o)),
+   ...(H.dq?[col('dq','تناژ تحویل',d=>d.dq,d=>NF(d.dq))]:[])];
+  const t=table('dims',cols,[...A.dims.values()],(a,b)=>cmp(a.t,b.t)||cmp(a.w,b.w)||cmp(a.l==null?-1:a.l,b.l==null?-1:b.l));
+  h='<table>'+t.head+body(cols,t.sorted)+'</table>'}
+ else if(tab==='eu'){
+  const cols=[col('e','کد',u=>u.e),col('en','مصرف نهایی',u=>en(u.e),u=>'<span dir="ltr">'+esc(en(u.e))+'</span>'),col('fa','شرح فارسی',u=>fa(u.e),u=>esc(fa(u.e))),
+   col('cu','مشتری',u=>u.cu.size),col('dm','مدل ابعاد',u=>u.dm.size),col('od','سفارش',u=>u.od.size),col('o','تناژ ثبت',u=>u.o,u=>NF(u.o)),
+   ...(H.dq?[col('dq','تناژ تحویل',u=>u.dq,u=>NF(u.dq))]:[])];
+  const t=table('eu',cols,[...A.eus.values()],(a,b)=>cmp(a.e,b.e));
+  h='<table>'+t.head+body(cols,t.sorted)+'</table>'}
+ else{
+  const cols=[...(H.n?[col('n','شماره سفارش',r=>r[7]==null?'':r[7],r=>r[7]==null?'\u2014':esc(r[7]))]:[]),
+   col('c','مشتری',r=>DATA.c[r[0]],r=>esc(DATA.c[r[0]]),'wr'),
+   ...(H.pr?[col('pr','محصول',r=>r[13]||'',r=>esc(r[13]||'\u2014'),'wr')]:[]),
+   ...(H.rd?[col('rd','تاریخ ثبت',r=>r[8]||'',r=>r[8]||'\u2014')]:[]),col('o','تناژ ثبت',r=>r[6]||0,r=>NF(r[6]||0)),
+   ...(H.dd?[col('dd','تاریخ تحویل',r=>r[9]||'',r=>r[9]||'\u2014')]:[]),
+   ...(H.dq?[col('dq','تناژ تحویل',r=>r[10]||0,r=>r[10]==null?'\u2014':NF(r[10]))]:[]),
+   col('t','ضخامت',r=>r[3]),col('w','عرض',r=>r[4]),col('l','طول',r=>r[5]==null?-1:r[5],r=>r[5]==null?'\u2014':r[5]),
+   col('g','گرید',r=>sg(r[1]),r=>esc(sg(r[1]))),col('e','مصرف نهایی',r=>en(r[2]),r=>ebc(r[2]),'eu'),
+   ...(H.co?[col('co','رنگ',r=>r[11]||'',r=>esc(r[11]||'\u2014'))]:[]),...(H.fl?[col('fl','فیلم',r=>r[12]||'',r=>esc(r[12]||'\u2014'))]:[])];
+  const t=table('ord',cols,rows,(a,b)=>cmp(a[3],b[3])||cmp(a[4],b[4]));
+  const shown=t.sorted.slice(0,ordLimit);
+  h='<table>'+t.head+body(cols,shown)+'</table>'+(t.sorted.length>ordLimit?'<div class="empty"><button class="btn alt" id="more">نمایش بیشتر ('+NF(t.sorted.length-ordLimit)+' ردیف دیگر)</button></div>':'')}
+ $('out').innerHTML=h;
+ const mb=$('more');if(mb)mb.onclick=()=>{ordLimit+=300;render()}}
+
+/* ---------- import from Excel ---------- */
+const lst=(a,f=x=>x,m=12)=>{a=[...a];return a.slice(0,m).map(x=>esc(f(x))).join('\u060c ')+(a.length>m?' \u0648 '+(a.length-m)+' \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631':'')};
+async function onFile(f){
+ $('mp').innerHTML='<div class="msg">در حال خواندن فایل…</div>';
+ try{const P=await parseXlsx(await f.arrayBuffer());
+  IMP={P,name:f.name,map:guess(P.headers),unit:SAVED.unit||'kg',prod:SAVED.prod||''};showImport()}
+ catch(e){IMP=null;$('mp').innerHTML='<div class="msg err">'+esc(e.message||e)+'</div>'}}
+function showImport(){
+ const{P,name,map}=IMP;
+ let s='<div class="sum"><b>'+esc(name)+'</b> — '+NF(P.rows.length)+' ردیف داده. ستون‌های فایل را به فیلدهای برنامه وصل کنید (موارد پیش‌فرض خودکار تشخیص داده شده‌اند؛ * یعنی الزامی):</div><label for="m_prod">محصول (نوع فروش) این فایل *</label><select id="m_prod"><option value="">\u2014 انتخاب کنید \u2014</option>'+PRODS.map(p=>'<option value="'+p+'"'+(IMP.prod===p?' selected':'')+'>'+p+'</option>').join('')+'</select><div class="mg">';
+ for(const[k,l,req]of FIELDS){
+  s+='<label for="m_'+k+'">'+l+(req?' *':'')+'</label><select data-f="'+k+'" id="m_'+k+'"><option value="-1">\u2014 ندارد \u2014</option>'+
+   P.headers.map((h,i)=>h?'<option value="'+i+'"'+(map[k]===i?' selected':'')+'>'+esc(h)+'</option>':'').join('')+'</select>'}
+ s+='</div><label for="m_unit">واحد مقادیر تناژ در فایل</label><select id="m_unit"><option value="kg"'+(IMP.unit==='kg'?' selected':'')+'>کیلوگرم</option><option value="t"'+(IMP.unit==='t'?' selected':'')+'>تن</option></select><div id="pv"></div>';
+ $('mp').innerHTML=s;preview()}
+function preview(){
+ const miss=FIELDS.filter(([k,,req])=>req&&!(IMP.map[k]>=0)).map(f=>f[1]);if(!IMP.prod)miss.unshift('محصول (نوع فروش)');
+ if(miss.length){IMP.res=null;$('pv').innerHTML='<div class="msg err">موارد الزامی تکمیل نشده: '+esc(miss.join('\u060c '))+'</div>';return}
+ const conv=convert(IMP.P,IMP.map,IMP.unit,IMP.prod),d=diffRows(conv.rows,IMP.prod),first=!RAW.some(r=>pr0(r)===IMP.prod),legacy=RAW.filter(r=>r[13]==null).length;IMP.res={conv,d};
+ let s='<div class="sum"><div>ردیف خوانده‌شده: <b>'+NF(d.total)+'</b>'+(conv.skipped?' (ردیف ناقص ردشده: '+conv.skipped+')':'')+'</div>'+
+  '<div>'+(first?'ردیف قابل بارگذاری':'ردیف جدید')+': <b>'+NF(d.fresh.length)+'</b>'+(first?'':' \u2014 تکراری (ردشده): <b>'+NF(d.total-d.fresh.length)+'</b>')+'</div>';
+ if(!first){
+  if(d.c.size)s+='<div>مشتری جدید ('+d.c.size+'): <span class="ls">'+lst(d.c)+'</span></div>';
+  if(d.g.size)s+='<div>گرید جدید ('+d.g.size+'): <span class="ls">'+lst(d.g)+'</span></div>';
+  if(d.e.size)s+='<div>مصرف نهایی جدید ('+d.e.size+'): <span class="ls">'+lst(d.e,ebl)+'</span></div>';
+  if(d.d.size)s+='<div>ابعاد جدید ('+d.d.size+'): <span class="ls">'+lst(d.d,k=>k.replace(/\|/g,'\u00d7'),8)+'</span></div>';
+  if(!d.fresh.length)s+='<div>همهٔ ردیف‌های این فایل تکراری است و چیزی اضافه نمی‌شود.</div>'}
+ s+='</div><div class="row"><button class="btn" id="ba"'+(d.fresh.length?'':' disabled')+'>'+(first?'بارگذاری '+NF(d.fresh.length)+' ردیف':'افزودن '+NF(d.fresh.length)+' ردیف جدید')+'</button>'+
+  (first?'':'<button class="btn alt" id="br">جایگزینی داده این محصول ('+NF(conv.rows.length)+' ردیف)</button>')+'<button class="btn alt" id="bc">لغو</button></div>'+(legacy?'<div class="msg" style="margin-top:8px">'+NF(legacy)+' ردیف قبلی بدون محصول است. <button class="btn alt" id="bl">انتساب آن‌ها به «'+IMP.prod+'»</button></div>':'');
+ $('pv').innerHTML=s;
+ if($('bl'))$('bl').onclick=async()=>{const pd=IMP.prod;RAW.forEach(r=>{if(r[13]==null)r[13]=pd});await kvSet('db',{rows:RAW,map:SAVED.map,unit:SAVED.unit,prod:SAVED.prod,ts:TS});refresh(true);preview()};
+ $('ba').onclick=()=>commit(d.fresh,false);
+ if($('br'))$('br').onclick=()=>ask('جایگزینی داده «'+IMP.prod+'»: فقط ردیف‌های فعلی همین محصول حذف و با ردیف‌های این فایل ('+NF(conv.rows.length)+' ردیف) جایگزین می‌شود؛ داده محصولات دیگر دست نمی‌خورد. ادامه می‌دهید؟','Yes, replace this product',()=>commit(conv.rows,true));
+ $('bc').onclick=()=>{IMP=null;$('mp').innerHTML=''}}
+async function commit(rows,replace){
+ const pd=IMP.prod;RAW=replace?RAW.filter(r=>pr0(r)!==pd).concat(rows):RAW.concat(rows);
+ SAVED={map:Object.fromEntries(FIELDS.map(([k])=>[k,IMP.map[k]>=0?IMP.P.headers[IMP.map[k]]:null])),unit:IMP.unit,prod:pd};TS=Date.now();
+ const n=rows.length;IMP=null;
+ const ok=await kvSet('db',{rows:RAW,map:SAVED.map,unit:SAVED.unit,prod:SAVED.prod,ts:TS});
+ refresh(true);
+ $('mp').innerHTML='<div class="msg'+(ok?'':' err')+'">'+(ok?'\u2713 '+NF(n)+' ردیف '+(replace?'جایگزین شد':'اضافه شد')+' برای «'+pd+'»'+'. داده فقط روی همین دستگاه ذخیره شده است.':'ذخیره روی دستگاه ناموفق بود (حافظهٔ مرورگر پر یا غیرفعال است)؛ داده فقط تا بستن صفحه می‌ماند.')+'</div>'}
+$('mp').addEventListener('change',ev=>{const t=ev.target;if(!IMP)return;
+ if(t.dataset&&t.dataset.f)IMP.map[t.dataset.f]=+t.value;else if(t.id==='m_unit')IMP.unit=t.value;else if(t.id==='m_prod')IMP.prod=t.value;else return;preview()});
+$('xb').onclick=()=>$('xf').click();
+$('xf').onchange=ev=>{const f=ev.target.files[0];ev.target.value='';if(f)onFile(f)};
+function ask(msg,yes,fn){
+ $('cf').innerHTML='<div class="warn"><div>'+msg+'</div><div class="row"><button class="btn danger" id="cy" dir="ltr">'+yes+'</button><button class="btn alt" id="cn" dir="ltr">Cancel</button></div></div>';
+ $('cy').onclick=async()=>{$('cf').innerHTML='';await fn()};$('cn').onclick=()=>{$('cf').innerHTML=''};
+ try{$('cf').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
+$('dw').onclick=()=>{
+ if(!RAW.length){$('mp').innerHTML='<div class="msg">داده‌ای روی این دستگاه ذخیره نشده است.</div>';return}
+ ask('هشدار: با این کار همهٔ داده‌های ذخیره‌شده روی همین دستگاه ('+NF(RAW.length)+' ردیف) برای همیشه پاک می‌شود و قابل بازگرداندن نیست. اگر فایل اکسل را دارید، بعداً می‌توانید دوباره بارگذاری کنید. ادامه می‌دهید؟','Yes, delete all data',async()=>{
+  RAW=[];TS=null;await kvSet('db',{rows:[],map:SAVED.map,unit:SAVED.unit,prod:SAVED.prod,ts:null});refresh(false);$('mp').innerHTML='<div class="msg">\u2713 داده‌های این دستگاه پاک شد.</div>'})};
+
+/* ---------- ui events ---------- */
+['fpr','fc','fg','fe','fco','ffl'].forEach(i=>$(i).addEventListener('change',render));
+$('rs').onclick=()=>{['fpr','fc','fg','fe','fco','ffl'].forEach(i=>$(i).value='');render()};
+[['t1','dims'],['t2','eu'],['t3','ord']].forEach(([id,n])=>$(id).onclick=()=>{tab=n;['t1','t2','t3'].forEach(x=>$(x).setAttribute('aria-selected',x===id));render()});
+$('out').addEventListener('click',ev=>{const t=ev.target.closest?ev.target.closest('th[data-k]'):null;if(!t)return;const s=S[tab],k=t.dataset.k;
+ if(s.k===k)s.d=-s.d;else{s.k=k;s.d=(['o','dq','cu','dm','od','n'].includes(k)&&!(tab==='ord'&&k==='n'))?-1:1}render()});
+(async()=>{
+ const s=await kvGet('db');
+ if(s&&Array.isArray(s.rows)){RAW=s.rows;SAVED={map:s.map||null,unit:s.unit||'kg',prod:s.prod||''};TS=s.ts||null}
+ refresh(false);
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+})();
+
+(function(){
+ const box=document.getElementById('off');let dip=null,probs=null,swok=false;
+ function paint(){
+  let s='';
+  if(probs===null)s='در حال بررسی شرایط نصب…';
+  else if(probs.length)s='<span class="err">مشکل نصب: '+probs.map(esc).join(' ← ')+'</span>';
+  else s='✓ شرایط نصب برقرار است.'+(dip?'':' اگر دکمهٔ نصب نیامد: در Chrome منوی ⋮ ← «Cast, save, and share» ← «Install page as app»؛ در Edge منوی ⋯ ← «Apps» ← «Install this site as an app».');
+  if(swok)s+=' ✓ آمادهٔ استفاده بدون اینترنت.';
+  box.innerHTML=s+(dip?' <button class="btn" id="ib" style="margin-inline-start:8px">نصب برنامه</button>':'');
+  const b=document.getElementById('ib');if(b)b.onclick=async()=>{dip.prompt();try{await dip.userChoice}catch(e){}dip=null;paint()};
  }
- out.innerHTML='<div class="wr '+cls+'"><h2>'+title+'</h2><ul>'+rows+'</ul><div class="wy">'+why+'</div></div>'}
-['wgw','wga','wgb'].forEach(function(i){document.getElementById(i).addEventListener('input',wcalc)});
-document.getElementById('wgm').addEventListener('change',wcalc);
-function tnorm(s){return s.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/٫/g,'.').replace(/[٬,،%٪\s]/g,'')}
-function tnum(id){var n=parseFloat(tnorm(document.getElementById(id).value));return isNaN(n)?null:n}
-function tfmt(n){var r=Math.round(n*1e6)/1e6;return r.toLocaleString('en-US',{maximumFractionDigits:6})}
-function tcalc(){var p=tnum('tlp'),t=tnum('tlt'),n=tnum('tln'),q=function(i,v){document.getElementById(i).textContent=v},op=p!=null&&t!=null&&p>=0,on=n!=null&&t!=null&&n>=0&&n<=100;
- q('tlmax',op?tfmt(t*(1+p/100)):'—');q('tlmin',on?tfmt(t*(1-n/100)):'—');q('tlpa',op?'+'+tfmt(t*p/100):'—');q('tlna',on?'\u2212'+tfmt(t*n/100):'—')}
-function tadj(){var T=tnum('tlt'),m=tnum('tlm'),s=tnum('tls'),st=tnum('tlst'),out=document.getElementById('tlres');
- if(T==null||m==null||T<=0){out.innerHTML='';return}
- if(st==null||st<=0)st=0.01;
- var dev=(m-T)/T*100,ad=Math.abs(dev),below=dev<0,cls,title,why='',rows='',f3=function(x){return String(Math.round(x*1000)/1000)},li=function(k,v){return '<li><span>'+k+'</span><b>'+v+'</b></li>'},ds=Math.round(dev*100)/100;
- rows+=li('انحراف از ضخامت نامی',(ds>0?'+':'')+ds+'٪ ('+(ds==0?'بدون انحراف':below?'کمتر از نامی':'بیشتر از نامی')+')');
- var lo=T*0.95,hi=T*1.05;rows+=li('محدوده مجاز (تلرانس ۵٪)',f3(lo)+' تا '+f3(hi))+li('وضعیت ضخامت',ad<=5?'داخل تلرانس':'خارج از تلرانس');
- if(ad<=5){cls='ok';title='انحراف تا ۵٪، تغییری لازم نیست';rows+=li('اقدام','بدون تغییر ضخامت و تلرانس')}
- else if(s==null){cls='w1';title='تعداد شیت جداشده را وارد کنید';why='تصمیم بر اساس میزان جداسازی گرفته می‌شود. بیش از ۵۰٪ یعنی بیش از ۵۰۰ شیت از هر ۱۰۰۰ شیت.'}
- else{rows+=li('میزان جداسازی',(s/10)+'٪');
-  if(s>=500)rows+=li('اقدام فوری در خط','کاهش سرعت خط برش، جداسازی، اطلاع به سرپرست');
-  if(s<=500){cls='w1';title='جداسازی بیش از ۵۰٪ نیست؛ ضخامت و تلرانس تغییر نکند'}
-  else if(below&&ad>7){cls='w2';title='کاهش یک‌پله‌ای ضخامت و تلرانس';rows+=li('ضخامت جدید',f3(T-st)+' (از '+f3(T)+')')+li('محدوده مجاز جدید (تلرانس ۵٪)',f3((T-st)*0.95)+' تا '+f3((T-st)*1.05))+li('تلرانس','یک پله کاهش یابد')}
-  else if(below){cls='w1';title='افزایش تلرانس از ۵٪ به ۷٪';rows+=li('تلرانس','۷٪ (از ۵٪)')+li('محدوده با تلرانس ۷٪',f3(T*0.93)+' تا '+f3(T*1.07))+li('ضخامت','بدون تغییر ('+f3(T)+')')}
-  else{cls='w2';title='افزایش یک‌پله‌ای ضخامت';rows+=li('ضخامت جدید',f3(T+st)+' (از '+f3(T)+')')+li('محدوده مجاز جدید (تلرانس ۵٪)',f3((T+st)*0.95)+' تا '+f3((T+st)*1.05))}}
- if(!below&&ad>5)why+=(why?' ':'')+'در حالت بیشتر از تلرانس، افزایش تلرانس به ۷٪ ممنوع است.';
- out.innerHTML='<div class="wr '+cls+'"><h2>'+title+'</h2><ul>'+rows+'</ul><div class="wy">'+why+'</div></div>'}
-function tgroup(el){var pos=el.selectionStart!=null?el.selectionStart:el.value.length;
- var clean=function(t){return tnorm(t).replace(/[^0-9.\-]/g,'')};
- var keep=clean(el.value.slice(0,pos)).length,s=clean(el.value),neg=s.charAt(0)=='-';s=s.replace(/-/g,'');
- var i=s.indexOf('.'),ip=i<0?s:s.slice(0,i),dp=i<0?null:s.slice(i+1).replace(/\./g,'');
- ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',');
- var v=(neg?'-':'')+ip+(dp===null?'':'.'+dp);
- if((el.id=='tlp'||el.id=='tln')&&/\d/.test(v))v+='%';
- el.value=v;var c=0,np=0;while(np<v.length&&c<keep){if(v.charAt(np)!==',')c++;np++}
- try{el.setSelectionRange(np,np)}catch(e){}}
-['tlp','tlt','tln'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){tgroup(this);tcalc();tadj()})});
-['tlm','tls','tlst'].forEach(function(id){document.getElementById(id).addEventListener('input',tadj)});
-document.getElementById('tlp').value='5%';document.getElementById('tln').value='7%';
-build();ng('');tcalc();tadj();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-</script>
-</body>
-</html>
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;paint()});
+ addEventListener('appinstalled',()=>{dip=null;box.textContent='✓ برنامه نصب شد.'});
+ async function diag(){
+  const P=[];
+  if(!isSecureContext)P.push('صفحه با HTTPS باز نشده است');
+  if(!('serviceWorker' in navigator))P.push('مرورگر سرویس‌ورکر را پشتیبانی نمی‌کند');
+  const l=document.querySelector('link[rel=manifest]');
+  if(!l)P.push('تگ manifest در صفحه نیست');
+  else try{
+   const r=await fetch(l.href,{cache:'no-store'});
+   if(!r.ok)P.push('فایل '+l.getAttribute('href')+' پیدا نشد ('+r.status+')');
+   else{const m=await r.json(),ic=m.icons||[];
+    for(const i of ic){try{const x=await fetch(new URL(i.src,l.href),{cache:'no-store'});if(!x.ok)P.push('آیکون '+i.src+' پیدا نشد ('+x.status+')')}catch(e){P.push('آیکون '+i.src+' خوانده نشد')}}
+    if(!ic.some(i=>/192/.test(i.sizes))||!ic.some(i=>/512/.test(i.sizes)))P.push('آیکون ۱۹۲ و ۵۱۲ در manifest نیست')}
+  }catch(e){P.push('manifest خوانده نشد یا JSON آن خراب است')}
+  try{const g=await navigator.serviceWorker.getRegistration();if(!g)P.push('سرویس‌ورکر ثبت نشده؛ فایل sw.js کنار index.html آپلود شده؟')}catch(e){P.push('ثبت سرویس‌ورکر ممکن نیست')}
+  probs=P;paint()}
+ if('serviceWorker' in navigator)addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').catch(()=>{}).then(()=>setTimeout(diag,1500));
+  navigator.serviceWorker.ready.then(()=>{swok=true;paint()})});
+ else diag();
+ paint();
+})();
+</script></body></html>

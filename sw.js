@@ -1,17 +1,21 @@
-var C='sq-v11';
-var F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
-self.addEventListener('install',function(e){
- e.waitUntil(caches.open(C).then(function(c){return Promise.all(F.map(function(u){return c.add(u).catch(function(){})}))}));
- self.skipWaiting()});
-self.addEventListener('activate',function(e){
- e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));
- self.clients.claim()});
-self.addEventListener('fetch',function(e){
- var r=e.request;if(r.method!=='GET')return;
- if(new URL(r.url).origin!==location.origin)return;
- if(r.mode==='navigate'){
-  e.respondWith(fetch(r).then(function(n){var c2=n.clone();caches.open(C).then(function(c){c.put('index.html',c2)});return n})
-   .catch(function(){return caches.match('index.html').then(function(m){return m||caches.match('./')})}));
-  return}
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(function(m){
-  return m||fetch(r).then(function(n){var c2=n.clone();caches.open(C).then(function(c){c.put(r,c2)});return n})}))});
+const V='ncr-v3',SC=self.registration.scope;
+const FILES=['','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'].map(f=>new URL(f,SC).href);
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(V).then(c=>Promise.allSettled(FILES.map(u=>c.add(new Request(u,{cache:'reload'}))))));
+  self.skipWaiting();
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
+});
+// Cache first (instant, works offline); refreshed in the background when online. No customer data is ever fetched or cached here.
+self.addEventListener('fetch',e=>{
+  const r=e.request;
+  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith((async()=>{
+    const c=await caches.open(V);
+    const hit=(await c.match(r,{ignoreSearch:true}))||(r.mode==='navigate'?await c.match(new URL('index.html',SC).href):undefined);
+    const net=fetch(r).then(x=>{if(x&&x.ok)c.put(r,x.clone());return x}).catch(()=>null);
+    if(hit){e.waitUntil(net);return hit}
+    return (await net)||new Response('آفلاین هستید و این صفحه هنوز ذخیره نشده است.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  })());
+});
